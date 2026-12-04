@@ -166,6 +166,54 @@
       </a>
     </article>
 
+    <article id="project-retrohub-web">
+      <div class="article-meta">
+        <h3>RetroHub Web — Full Website Version</h3>
+        <strong>Nov 2026 – Present · Live · Featured</strong>
+        <p>The web version of my Android app RetroHub, rebuilt from scratch for the browser and live on Firebase Hosting. It talks to the same Firebase project as the app, so one account works on both: feed, stories, checkpoints, chat, Discover, the game database, magazines, albums, streams, events, the marketplace and more, all in the app's comic scrapbook style.</p>
+        <p>It's plain JavaScript ES modules with no framework, three.js for the 3D parts, and Node 22 Cloud Functions behind it. Every API key lives in Google Secret Manager, never in the page: the site calls one function that checks the player's Firebase sign-in, rate-limits them and only forwards requests it allows.</p>
+        <div class="project-update">
+          <span class="project-update-label">Latest update · Dec 2026</span>
+          <p><span class="project-update-head">3D shelves on every profile.</span> A gallery-style vinyl shelf and a game shelf built in three.js. Tap a record and it slides out of its sleeve onto a turntable; tap a game and a see-through PS5-style case comes out, opens like a book and spins its disc, tinted with the main colour of its cover. You can grab either one and spin it. On phones the shelf becomes a flip-through of covers.</p>
+          <p><span class="project-update-head">Real artwork from outside sources.</span> A server route finds each soundtrack's vinyl release on MusicBrainz and saves the front, back and record-label photos from the Cover Art Archive, once per album. The game pages pull from IGDB, load more games 50 at a time, and add the story text and the opening of the game's Wikipedia article as a pasted-in clipping.</p>
+          <p><span class="project-update-head">A new way to post checkpoints.</span> The composer shows a live preview of the card as you type, searches every game on IGDB with covers, and lets you listen to a soundtrack before you attach it.</p>
+          <p><span class="project-update-head">Safety and social.</span> Block and mute between players, enforced in the Firestore rules, plus reports with a moderation queue. Links get WhatsApp-style previews, and adult or unsafe links are blocked. Also: @mentions and hashtags, going-live alerts from Twitch, sharing a post as an image, a Wrapped 2026 recap, and tiny Habbo characters that sit in the chat and show when someone is typing.</p>
+          <div class="project-update-media">
+            <figure>
+              <img src="img/retrohub-web-vinyl.jpg" alt="A record pulled out of its sleeve on the 3D vinyl shelf, next to a turntable" loading="lazy">
+              <figcaption>3D vinyl shelf · three.js</figcaption>
+            </figure>
+            <figure>
+              <img src="img/retrohub-web-gamecase.jpg" alt="An open see-through game case with the manual on the left and the disc on the right" loading="lazy">
+              <figcaption>PS5-style game case · opens and spins</figcaption>
+            </figure>
+            <figure>
+              <img src="img/retrohub-web-checkpoint.jpg" alt="The new checkpoint composer: the form on the left and a live preview of the card on the right" loading="lazy">
+              <figcaption>Checkpoint composer · live preview</figcaption>
+            </figure>
+          </div>
+        </div>
+        <ul>
+          <li>JavaScript (ES Modules) · HTML · CSS</li>
+          <li>three.js · WebGL</li>
+          <li>Firebase Auth · Firestore · Storage · Hosting</li>
+          <li>Cloud Functions (Node 22) · Secret Manager</li>
+          <li>Firestore Security Rules</li>
+          <li>IGDB · Twitch · YouTube Data APIs</li>
+          <li>MusicBrainz · Cover Art Archive · Wikipedia API</li>
+          <li>Internet Archive · iTunes API · GIPHY</li>
+          <li>Playwright (automated browser tests)</li>
+          <li>Custom Design System</li>
+        </ul>
+        <a href="https://retro-game-hub-8e6e6.web.app" target="_blank" rel="noopener noreferrer">Visit the Live Site →</a>
+        <a href="#project-retrohub">See the Android app →</a>
+      </div>
+      <a class="article-media w98-live" href="https://retro-game-hub-8e6e6.web.app" target="_blank" rel="noopener noreferrer" aria-label="Open the live RetroHub website">
+        <img src="img/retrohub-web-landing.jpg" alt="RetroHub website landing page: Where retro gamers hang out" loading="lazy" width="1280" height="800">
+        <span class="w98-live-cta">Open the site →</span>
+      </a>
+    </article>
+
     <article id="project-retrohub">
       <div class="article-meta">
         <h3>Retro Hub — Android App + Web Version</h3>
