@@ -276,20 +276,44 @@
 
     <article id="project-voice-of-the-desert">
       <div class="article-meta">
-        <h3>Voice of the Desert — Media Website</h3>
-        <strong>Freelance · Oct 2026 – Present · Live</strong>
-        <p>A freelance project: a bilingual media site I'm building for my client Felipe Lerma, a host from Chihuahua, Mexico, with his music, videos, news with his own commentary, and his podcast, all in one place. It opens in Spanish with an English switch, and a cinematic desert slideshow sets the mood before you press play.</p>
-        <p>It's also my MAC 272 (Web Development II) Project 1: the next step is a real back end, with a PHP API and a MySQL database on Google Cloud SQL, and media files in Google Cloud Storage, so Felipe can publish his own posts.</p>
-        <p>Every section is its own React component: the photo slideshow with rotating headlines, a music player that keeps playing as you scroll, a video gallery, the podcast player, news cards with "Felipe's take" boxes, a verse of the day, a section about Felipe, and an upload form for listeners. Every piece of text goes through one translation layer, so the whole site switches language at once.</p>
+        <h3>Voice of the Desert — Full-Stack Media Website</h3>
+        <strong>Freelance · Oct 2026 – Present · Featured</strong>
+        <p>A freelance project for my client Felipe Lerma, a radio-style host from Meoqui, Chihuahua: one home for his music, videos, podcast and news with his own commentary. It opens in Spanish with an English switch, and a cinematic desert slideshow sets the mood before you press play.</p>
+        <p>It started as a vet clinic idea for my MAC 272 (Web Development II) final and became something bigger: a real client, real data, and everything I learned in MAC 250 (Database Concepts) about SQL and Google Cloud, in one site. It exists in two versions: a React front end on GitHub Pages, and the full PHP + MySQL application running on Google Cloud.</p>
+        <div class="project-update">
+          <span class="project-update-label">Latest update · Dec 2026 · Full-stack version</span>
+          <p><span class="project-update-head">A complete PHP + MySQL application, about 7,000 lines across 38 pages.</span> Thirteen related tables in third normal form: users, articles, songs, videos, episodes, comments, dedications, uploads, messages, verses, desk notes, newsletter and login attempts. Foreign keys with <code>ON DELETE CASCADE</code> and <code>SET NULL</code>, a many-to-many table for song dedications, and one comments table that points to an article, a video or a song. Every query that touches user input is a prepared statement.</p>
+          <p><span class="project-update-head">Accounts, roles and an admin panel.</span> Registration with <code>password_hash</code>, sessions with ID regeneration, a login lockout after 5 wrong tries, and a My Account page to change your name, photo or password, or delete your account. Felipe's panel is role-protected on every page and has full CRUD for articles and users, a review queue that publishes listener uploads into the right table, messages, his verse of the day, homepage notes and the newsletter list.</p>
+          <p><span class="project-update-head">Tools that do the typing for him.</span> A news search over Google News RSS that pre-fills a new article, a writing helper on Google Gemini that turns his rough notes into a draft without inventing facts, YouTube lookups through oEmbed and song lookups through the iTunes API. All server-side, with every outside address built by the code, never typed by a user.</p>
+          <p><span class="project-update-head">Safety and polish.</span> Server-side validation on every form, XSS escaping, upload checks by type, size and real image content, and a Spanish/English profanity filter that catches tricks like <code>p.u.t.4</code>. The site is fully bilingual through one translation layer of 500+ strings, the Bible reader turns real pages in 3D, and a mini player keeps the song going from page to page.</p>
+          <p><span class="project-update-head">Deployed on Google Cloud.</span> Docker packs PHP 8.2 and Apache into one container that Cloud Build builds and Cloud Run serves. The data lives in Cloud SQL for MySQL, uploads in a Cloud Storage bucket mounted as a folder, and the database password in Secret Manager. It was built and tested first on XAMPP, then moved to the cloud with one deploy script.</p>
+          <div class="project-update-media">
+            <figure>
+              <img src="img/vod-panel.jpg" alt="Felipe's admin panel in Spanish with totals for users, articles, comments and songs" loading="lazy">
+              <figcaption>Felipe's panel · role-protected CRUD</figcaption>
+            </figure>
+            <figure>
+              <img src="img/vod-helpers.jpg" alt="The helpers page: news search, writing helper and YouTube info" loading="lazy">
+              <figcaption>His helpers · news, AI drafts, YouTube</figcaption>
+            </figure>
+            <figure>
+              <img src="img/vod-bible.jpg" alt="The Bible reader as an open book showing Psalm 23 across two pages" loading="lazy">
+              <figcaption>Bible reader · pages turn in 3D</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p>The React version (on GitHub Pages) is where the design started: every section is its own React component with Framer Motion animation, a PHP JSON API behind it with 180+ automated tests, and the same Spanish-first translation layer.</p>
         <ul>
-          <li>React 18 / Vite</li>
-          <li>Tailwind CSS</li>
-          <li>Framer Motion</li>
+          <li>PHP 8 · MySQL 8 · 13-table 3NF schema</li>
+          <li>Prepared Statements · Sessions · Role-Based Access</li>
+          <li>Google Cloud Run · Cloud SQL · Cloud Storage</li>
+          <li>Docker · Cloud Build · Secret Manager</li>
+          <li>Google Gemini API · Google News RSS · YouTube oEmbed · iTunes API</li>
+          <li>HTML · CSS · JavaScript</li>
+          <li>React 18 / Vite · Tailwind · Framer Motion</li>
           <li>English / Spanish (i18n)</li>
-          <li>21st.dev components · lucide-react</li>
-          <li>PHP · MySQL · Google Cloud (in progress)</li>
+          <li>XAMPP · phpMyAdmin · Git</li>
           <li>Freelance · Client Work</li>
-          <li>GitHub Pages</li>
         </ul>
         <a href="https://carlosz98.github.io/voice-of-the-desert/" target="_blank" rel="noopener noreferrer">Visit the Live Site →</a>
         <a href="https://github.com/carlosz98/voice-of-the-desert" target="_blank" rel="noopener noreferrer">GitHub Repo →</a>
