@@ -29,11 +29,96 @@ if (toggle) {
   });
 }
 
+/* ─── ASCII LAYER (loader tiles + page transition) ───── */
+// Fills the dark panels with a field of moving ASCII characters, like an old terminal
+// drawing the screen. A soft wave decides how "dense" each character is (" .:-=+*#%@"),
+// and the panel's leading edge gets a brighter scan line. A label decodes in the middle.
+const ascii = (() => {
+  const RAMP = ' .:-=+*#%@';
+  const NOISE = '01<>/\\|[]{}#$%&*+=?';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const layers = [];
+  let running = false, t = 0, last = 0;
+
+  function grid() {
+    const cw = 9, ch = 16;                 // one character cell, in px
+    return { cols: Math.ceil(innerWidth / cw) + 1, rows: Math.ceil(innerHeight / ch) + 1 };
+  }
+
+  function frame(pre, label) {
+    const { cols, rows } = grid();
+    const midRow = Math.floor(rows / 2);
+    let out = '';
+    for (let y = 0; y < rows; y++) {
+      let line = '';
+      for (let x = 0; x < cols; x++) {
+        const wave = Math.sin(x * 0.11 + t * 0.9) + Math.sin(y * 0.23 - t * 1.3) + Math.sin((x + y) * 0.05 + t * 0.6);
+        let v = (wave + 3) / 6;                          // 0..1
+        if (Math.random() < 0.03) { line += NOISE[(Math.random() * NOISE.length) | 0]; continue; }
+        line += RAMP[Math.min(RAMP.length - 1, (v * v * RAMP.length) | 0)];
+      }
+      if (label && y === midRow) {
+        // the label "decodes": random characters settle into the real ones over time
+        const shown = Math.min(label.length, Math.floor(t * 14));
+        let text = '';
+        for (let i = 0; i < label.length; i++) text += i < shown ? label[i] : NOISE[(Math.random() * NOISE.length) | 0];
+        const pad = Math.max(0, ((cols - text.length - 4) / 2) | 0);
+        line = line.slice(0, pad) + '[ ' + text + ' ]' + line.slice(pad + text.length + 4);
+      }
+      out += line + '\n';
+    }
+    pre.textContent = out;
+  }
+
+  function loop(now) {
+    if (!running) return;
+    if (now - last > 50) {                 // ~20 frames a second is plenty for text
+      t += 0.08;
+      last = now;
+      layers.forEach(l => frame(l.pre, l.label));
+    }
+    requestAnimationFrame(loop);
+  }
+
+  function attach(host, label) {
+    let pre = host.querySelector('.ascii-fill');
+    if (!pre) {
+      pre = document.createElement('pre');
+      pre.className = 'ascii-fill';
+      pre.setAttribute('aria-hidden', 'true');
+      host.appendChild(pre);
+    }
+    layers.push({ pre, label });
+    frame(pre, label);
+  }
+
+  return {
+    start(host, label) {
+      if (Array.isArray(host)) host.forEach((h, i) => attach(h, i === 2 ? label : ''));
+      else attach(host, label);
+      if (reduce || running) return;
+      running = true;
+      requestAnimationFrame(loop);
+    },
+    stop() { running = false; layers.length = 0; }
+  };
+})();
+
 /* ─── PAGE LOADER ────────────────────────────────────── */
 const $loader = document.querySelector('.loader');
+if ($loader) {
+  // the middle tile carries the name, the others just the moving field
+  const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '').replace('index', 'home');
+  ascii.start([...$loader.querySelectorAll('.loader__tile')], 'carlos zabala / ' + page);
+}
 window.addEventListener('load', () => {
   if ($loader) $loader.classList.remove('loader--active');
+  setTimeout(() => ascii.stop(), 1500);   // after the tiles have slid away
   initAfterLoad();
+});
+// coming back with the browser's Back button: the page is restored with the panel still up
+window.addEventListener('pageshow', e => {
+  if (e.persisted) { transitionOverlay.classList.remove('active'); document.body.classList.remove('page-leaving'); ascii.stop(); }
 });
 document.querySelectorAll('nav a').forEach(link => {
   link.addEventListener('click', function(e) {
@@ -51,6 +136,7 @@ document.body.appendChild(transitionOverlay);
 
 function pageTransitionOut(href) {
   document.body.classList.add('page-leaving');
+  ascii.start(transitionOverlay, '> ' + href.replace('.html', '').replace('index', 'home'));
   transitionOverlay.classList.add('active');
   setTimeout(() => { window.location.href = href; }, 520);
 }

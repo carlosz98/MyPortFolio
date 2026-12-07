@@ -87,6 +87,27 @@ ul { list-style: none; padding: 0; }
   pointer-events: none;
 }
 #page-transition.active { transform: translateY(0%); pointer-events: all; }
+#page-transition { overflow: hidden; }
+
+/* ─── ASCII FILL (inside the loader tiles and the page transition) ─── */
+.ascii-fill {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; margin: 0;
+  font: 400 15px/16px var(--font-mono); letter-spacing: 0; white-space: pre;
+  color: var(--bg); opacity: .55; pointer-events: none; user-select: none;
+}
+/* each tile shows its own band of the same field, so the 5 bands line up into one screen */
+.loader__tile { contain: paint; }
+.loader__tile .ascii-fill { position: absolute; }
+.loader__tile:nth-child(2) .ascii-fill { top: 0; }
+.loader__tile:nth-child(3) .ascii-fill { top: -100%; }
+.loader__tile:nth-child(4) .ascii-fill { top: -200%; }
+.loader__tile:nth-child(5) .ascii-fill { top: -300%; }
+.loader__tile:nth-child(6) .ascii-fill { top: -400%; }
+/* a bright scan line on the leading edge of each tile and of the rising panel */
+.loader__tile::after { content: ""; position: absolute; top: 0; right: 0; width: 2px; height: 100%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+#page-transition::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--accent); box-shadow: 0 0 14px var(--accent); z-index: 1; }
+#page-transition .ascii-fill { position: absolute; }
+.loader--active .loader__icon { display: none; }
 body.page-entering header,body.page-entering section,body.page-entering .bio,body.page-entering footer { opacity:0; transform:translateY(16px); }
 body.page-entered  header,body.page-entered  section,body.page-entered  .bio,body.page-entered  footer { opacity:1; transform:translateY(0); transition:opacity .5s ease,transform .5s ease; }
 
@@ -451,7 +472,7 @@ footer ul li a:hover .link-icon { background:var(--accent); color:#fff; border-c
 /* ─── LOADER ─────────────────────────────────────────── */
 .loader { position:fixed; z-index:999; top:0; left:0; width:0; height:100vh; transition:width 0s 1.4s; pointer-events:none; }
 .loader__icon { position:absolute; z-index:1; top:50%; left:50%; transform:translateX(-50%) translateY(-50%); opacity:0; transition:opacity .5s ease; }
-.loader__tile { position:absolute; left:0; width:0; height:20%; background-color:var(--ink); transition:width .7s ease; }
+.loader__tile { position:absolute; left:0; width:0; height:20%; background-color:var(--ink); transition:width .7s ease; overflow:hidden; }
 .loader__tile:nth-child(2){top:0%;transition-delay:0s}
 .loader__tile:nth-child(3){top:20%;transition-delay:.15s}
 .loader__tile:nth-child(4){top:40%;transition-delay:.3s}
