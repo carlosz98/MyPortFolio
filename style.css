@@ -90,7 +90,10 @@ ul { list-style: none; padding: 0; }
 /* ─── ASCII WAVE PICTURE (inside the loader tiles and the page transition) ─── */
 #page-transition { overflow: hidden; }
 .loader__tile { overflow: hidden; }
-canvas.ascii-art { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; opacity: .85; }
+canvas.ascii-art { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; }
+/* the tiles and the panel turn into the paper of the print, so the ink letters read like the woodblock */
+.loader__tile, #page-transition { background-color: #F1E8D5 !important; }   /* cream, like the print's paper */
+body.dark .loader__tile, body.dark #page-transition { background-color: #1E1C18 !important; }
 /* the thin orange line on the leading edge of each tile and of the rising panel */
 .loader__tile::after { content: ""; position: absolute; top: 0; right: 0; width: 2px; height: 100%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 #page-transition::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--accent); box-shadow: 0 0 14px var(--accent); z-index: 1; }

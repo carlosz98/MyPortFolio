@@ -29,96 +29,66 @@ if (toggle) {
   });
 }
 
-/* ─── ASCII WAVE (a Great-Wave style picture made of characters) ─── */
-// While the dark tiles slide away (loader) or the panel rises (page change), they show an
-// animated ASCII picture: a big curling wave in front, smaller waves behind it, a little
-// mountain on the horizon and an open sky. Every character cell is shaded like ASCII art
-// from a photo: dense characters ( @ # 8 ) where the picture is solid, light ones ( : . )
-// where it's thin, spaces for empty sky. One picture is drawn per frame, then copied into
-// each tile and the panel, so the bands line up into one screen.
+/* ─── ASCII WAVE (Hokusai's Great Wave, drawn with characters) ─── */
+// While the dark tiles slide away (loader) or the panel rises (page change), they show
+// "The Great Wave off Kanagawa" (Hokusai, 1831, public domain) as ASCII art: the picture is
+// shrunk to one pixel per character cell, and each cell gets a character by how dark it is
+// ( @ # 8 for the deep water, : . for the foam, nothing for the sky). Where the picture has a
+// strong edge, the cell gets a "line" key that follows it ( _ - / \ | ). The wave rolls in
+// from the left and keeps rippling, row by row, like water.
 const ascii = (() => {
-  const RAMP = ' .,:;-=+xX08S#@';                 // light -> dense
+  const RAMP = ' .:*IV$FNM';                      // light -> dense (the shader-art set, by how much ink each letter has)
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CW = 5, CH = 8;                          // one character cell, in px (small = more detail)
   const master = document.createElement('canvas');
   const mctx = master.getContext('2d');
-  const views = [];                              // [canvas, host] pairs that show the picture
+  const small = document.createElement('canvas');            // the picture at one pixel per cell
+  const sctx = small.getContext('2d', { willReadFrequently: true });
+  const img = new Image();
+  img.src = 'img/great-wave.webp';
+  const views = [];
   let label = '', running = false, t = 0, last = 0, cols = 0, rows = 0, dpr = 1, started = 0;
+  let p = 1, comeIn = 900;                       // p: how far the wave has rolled in (0 -> 1)
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     cols = Math.ceil(innerWidth / CW); rows = Math.ceil(innerHeight / CH);
     master.width = innerWidth * dpr; master.height = innerHeight * dpr;
+    small.width = cols; small.height = rows;
   }
 
-  // a peaked swell: round troughs, sharp crests
-  function swell(p) { const c = (Math.cos(p) + 1) / 2; return c * c * c; }
-
-  // inside the water: a dense outline at the surface, a band of foam, then stripes that
-  // follow the surface (the lines in Hokusai's print), with flecks of foam scattered in them
-  function water(depth, gap, x, y) {
-    if (depth < 0.007) return 1;
-    if (depth < 0.022) return 0.12;
-    const stripe = Math.sin(depth * gap + Math.sin(x * 9) * 0.8);
-    if (Math.sin(x * 71 + y * 53) > 0.93) return 0.1;          // foam flecks
-    return stripe > 0.35 ? 0.85 : stripe > -0.3 ? 0.55 : 0.3;
-  }
-
-  // how "dense" the picture is at a point (x across, scaled to the screen shape; y down, 0..1)
-  function shade(x, y, A) {
-    const horizon = 0.74;
-    // sky: a faint, even texture, like the paper of the print
-    let d = Math.sin(y * 140) > 0.6 ? 0.07 : 0.03;
-
-    // the mountain in the distance, snow on top
-    const fx = A * 0.6, mTop = horizon - 0.1 + Math.abs(x - fx) * 0.75;
-    if (y > mTop && y < horizon) d = y < mTop + 0.03 ? 0.08 : 0.5;
-
-    // the sea behind: rows of small waves moving left
-    for (const L of [{ b: horizon, a: 0.03, k: 22, s: 1.1 }, { b: horizon + 0.07, a: 0.045, k: 14, s: 1.5 }]) {
-      const top = L.b - L.a * swell(x * L.k + t * L.s);
-      if (y > top) d = water(y - top, 170, x, y);
+  // 1. the picture, one pixel per cell: it slides in from the left, and every row is
+  //    nudged sideways by a little wave so the water moves
+  function density() {
+    sctx.fillStyle = '#fff';
+    sctx.fillRect(0, 0, cols, rows);
+    if (!img.complete || !img.naturalWidth) return null;
+    // "cover": fill the screen, keep the picture's shape, crop what's left over
+    const scale = Math.max(cols / img.naturalWidth, (rows * CH / CW) / img.naturalHeight);
+    const w = img.naturalWidth * scale, h = img.naturalHeight * scale * CW / CH;
+    const ox = (cols - w) / 2 - (1 - p) * cols * 0.7, oy = (rows - h) / 2;
+    const band = 1;                                            // each row moves on its own
+    for (let y = 0; y < rows; y += band) {
+      // the sea moves more than the sky: no sway at the top, the most at the bottom
+      const sway = 0.3 + 1.6 * (y / rows);
+      const shift = Math.sin(y * 0.16 + t * 2.4) * sway * (1 + 3 * (1 - p)) + Math.sin(y * 0.045 - t * 1.3) * sway * 0.8;
+      const sy = (y - oy) / h * img.naturalHeight, sh = band / h * img.naturalHeight;
+      sctx.drawImage(img, 0, sy, img.naturalWidth, sh, ox + shift, y, w, band);
     }
-
-    // the second big wave, rising on the right edge
-    const rx = A * 1.02 + 0.03 * Math.sin(t * 0.5);
-    const rtop = 1.02 - 0.55 * Math.exp(-Math.pow((x - rx) / (x < rx ? 0.2 : 0.5), 2));
-    if (y > rtop) d = water(y - rtop, 120, x, y);
-
-    // the great wave: a long slope on the left, a steep face on the right, crest near the top
-    const cx = A * 0.28 + 0.015 * Math.sin(t * 0.6), crestY = 0.12 + 0.01 * Math.sin(t * 0.9);
-    const bodyTop = crestY + 0.06;
-    const top = 1.05 - (1.05 - bodyTop) * Math.exp(-Math.pow((x - cx) / (x < cx ? 0.5 : 0.075), 2));
-    if (y > top) d = water(y - top, 100, x, y);
-
-    // the lip: a thick tongue of water that leaves the crest, arcs over to the right and
-    // falls, hollow underneath, with "claws" of foam hanging from its front edge
-    const len = 0.42;
-    if (x > cx - 0.06 && x < cx + len) {
-      const f = Math.max(0, (x - cx + 0.06) / (len + 0.06));     // 0 at the back, 1 at the tip
-      const mid = crestY + 0.03 - 0.05 * Math.sin(Math.PI * f) + 0.36 * Math.pow(f, 2.4);
-      const th = 0.055 * (1 - f) + 0.014;
-      const off = y - mid;
-      if (Math.abs(off) < th) {
-        d = Math.abs(Math.abs(off) - th) < 0.008 ? 1 : water(off + th, 140, x, y) * 0.8;
-      }
-      // claws: fingers of foam hanging under the lip, longer toward the tip
-      const claw = Math.sin(x * 140 + Math.sin(x * 23) * 2 + t * 2);
-      if (f > 0.15 && off > th && off < th + 0.07 * f && claw > 0.35) {
-        d = claw > 0.8 ? 0.95 : 0.2;
-      }
+    const px = sctx.getImageData(0, 0, cols, rows).data;
+    const D = new Array(rows);
+    for (let y = 0; y < rows; y++) {
+      D[y] = new Array(cols);
+      for (let x = 0; x < cols; x++) D[y][x] = 1 - px[(y * cols + x) * 4] / 255;   // dark = dense
     }
-    // spray: dots flying off the back of the crest
-    if (y < bodyTop && y > crestY - 0.09 && x > cx - 0.25 && x < cx + 0.05 && Math.sin(x * 97 + y * 131 + t * 5) > 0.95) d = 0.6;
-
-    // the front swell along the bottom
-    const front = 0.95 - 0.04 * swell(x * 6 - t * 1.7);
-    if (y > front) d = water(y - front, 150, x, y);
-    return d;
+    return D;
   }
 
   function render() {
-    const ink = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#F5F2EB';
+    const k = Math.min(1, (performance.now() - started) / comeIn);
+    p = 1 - Math.pow(1 - k, 3);                 // ease out: fast at first, then it settles
+    // ink on cream in light mode, cream on ink in dark mode
+    const ink = document.body.classList.contains('dark') ? '#E9DFC8' : '#2E3A44';
     const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#C84B2F';
     mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     mctx.clearRect(0, 0, innerWidth, innerHeight);
@@ -129,23 +99,43 @@ const ascii = (() => {
     let text = '';
     if (label) {
       const shown = Math.min(label.length, Math.floor((performance.now() - started) / 30));   // one letter every 30 ms
-      text = '[ ' + label.split('').map((c, i) => i < shown ? c : RAMP[3 + ((Math.random() * 11) | 0)]).join('') + ' ]';
+      text = '[ ' + label.split('').map((c, i) => i < shown ? c : RAMP[1 + ((Math.random() * 9) | 0)]).join('') + ' ]';
     }
     const x0 = ((cols - text.length) / 2) | 0;
-    for (let y = 0; y < rows; y++) {
-      for (let x = 0; x < cols; x++) {
-        if (label && y === labelRow && x >= x0 - 1 && x <= x0 + text.length) continue;   // a clear strip for the label
-        let d = shade(x / cols * (innerWidth / innerHeight), y / rows, innerWidth / innerHeight);
-        if (d > 0) d += (Math.random() - 0.5) * 0.08;                                  // a little grain
-        const i = Math.max(0, Math.min(RAMP.length - 1, Math.round(d * (RAMP.length - 1))));
-        if (i > 0) { mctx.globalAlpha = 0.3 + 0.7 * Math.min(1, d); mctx.fillText(RAMP[i], x * CW, y * CH); }
+    const D = density();
+    if (D) {
+      const at = (x, y) => (y >= 0 && y < rows && x >= 0 && x < cols) ? D[y][x] : 0;
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          if (label && y === labelRow && x >= x0 - 1 && x <= x0 + text.length) continue;   // a clear strip for the label
+          const d = D[y][x];
+          if (d < 0.06) {
+            // foam: now and then a light speck blinks on in the white parts of the water
+            if (y > rows * 0.3 && Math.random() < 0.012) { mctx.globalAlpha = 0.5; mctx.fillText(Math.random() < 0.5 ? '.' : '*', x * CW, y * CH); }
+            continue;
+          }
+          // how strongly, and which way, the picture changes around this cell
+          const gx = at(x + 1, y) - at(x - 1, y), gy = at(x, y + 1) - at(x, y - 1);
+          let ch;
+          if (Math.abs(gx) + Math.abs(gy) > 0.85 && d > 0.45) {
+            let a = Math.atan2(gy, gx) * 180 / Math.PI + 90;                             // the edge runs across the change
+            a = ((a % 180) + 180) % 180;
+            ch = a < 22 || a > 158 ? (gy > 0 ? '_' : '-') : a < 68 ? '\\' : a < 112 ? '|' : '/';
+            mctx.globalAlpha = 1;
+          } else {
+            const i = Math.max(1, Math.min(RAMP.length - 1, Math.round(d * (RAMP.length - 1))));
+            ch = RAMP[i];
+            mctx.globalAlpha = 0.45 + 0.55 * d;
+          }
+          mctx.fillText(ch, x * CW, y * CH);
+        }
       }
     }
     mctx.globalAlpha = 1;
     if (label) {
       mctx.font = '13px "DM Mono", "Courier New", monospace';
       mctx.fillStyle = accent;
-      mctx.fillText(text, x0 * CW, labelRow * CH);
+      mctx.fillText(text, x0 * CW, labelRow * CH - 2);
     }
     // copy the same picture into every tile / the panel (each one only shows its own band)
     views.forEach(([cv, host]) => {
@@ -154,14 +144,13 @@ const ascii = (() => {
       const c = cv.getContext('2d');
       c.clearRect(0, 0, cv.width, cv.height);
       c.drawImage(master, 0, 0);
-      // the canvas is pinned to the screen, not to the moving tile
-      cv.style.transform = 'translate(' + (-r.left) + 'px,' + (-r.top) + 'px)';
+      cv.style.transform = 'translate(' + (-r.left) + 'px,' + (-r.top) + 'px)';   // pinned to the screen, not the moving tile
     });
   }
 
   function loop(now) {
     if (!running) return;
-    if (now - last > 40) { t += 0.05; last = now; render(); }
+    if (now - last > 33) { t += 0.05; last = now; render(); }
     requestAnimationFrame(loop);
   }
 
@@ -179,7 +168,8 @@ const ascii = (() => {
   window.addEventListener('resize', () => { if (running) resize(); });
 
   return {
-    start(hosts, newLabel) {
+    start(hosts, newLabel, duration) {
+      comeIn = duration || 900;
       views.length = 0;
       hosts.forEach(attach);
       label = newLabel || '';
@@ -187,6 +177,7 @@ const ascii = (() => {
       started = performance.now();
       resize();
       render();
+      if (!img.complete) img.onload = () => { started = performance.now(); render(); };
       if (reduce || running) return;
       running = true;
       requestAnimationFrame(loop);
@@ -227,7 +218,7 @@ document.body.appendChild(transitionOverlay);
 
 function pageTransitionOut(href) {
   document.body.classList.add('page-leaving');
-  ascii.start([transitionOverlay], '> ' + href.replace('.html', '').replace('index', 'home'));
+  ascii.start([transitionOverlay], '> ' + href.replace('.html', '').replace('index', 'home'), 480);
   transitionOverlay.classList.add('active');
   setTimeout(() => { window.location.href = href; }, 520);
 }
