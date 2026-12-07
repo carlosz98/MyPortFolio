@@ -87,26 +87,13 @@ ul { list-style: none; padding: 0; }
   pointer-events: none;
 }
 #page-transition.active { transform: translateY(0%); pointer-events: all; }
+/* ─── ASCII WAVE PICTURE (inside the loader tiles and the page transition) ─── */
 #page-transition { overflow: hidden; }
-
-/* ─── ASCII FILL (inside the loader tiles and the page transition) ─── */
-.ascii-fill {
-  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; margin: 0;
-  font: 400 15px/16px var(--font-mono); letter-spacing: 0; white-space: pre;
-  color: var(--bg); opacity: .55; pointer-events: none; user-select: none;
-}
-/* each tile shows its own band of the same field, so the 5 bands line up into one screen */
-.loader__tile { contain: paint; }
-.loader__tile .ascii-fill { position: absolute; }
-.loader__tile:nth-child(2) .ascii-fill { top: 0; }
-.loader__tile:nth-child(3) .ascii-fill { top: -100%; }
-.loader__tile:nth-child(4) .ascii-fill { top: -200%; }
-.loader__tile:nth-child(5) .ascii-fill { top: -300%; }
-.loader__tile:nth-child(6) .ascii-fill { top: -400%; }
-/* a bright scan line on the leading edge of each tile and of the rising panel */
+.loader__tile { overflow: hidden; }
+canvas.ascii-art { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; opacity: .85; }
+/* the thin orange line on the leading edge of each tile and of the rising panel */
 .loader__tile::after { content: ""; position: absolute; top: 0; right: 0; width: 2px; height: 100%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 #page-transition::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--accent); box-shadow: 0 0 14px var(--accent); z-index: 1; }
-#page-transition .ascii-fill { position: absolute; }
 .loader--active .loader__icon { display: none; }
 body.page-entering header,body.page-entering section,body.page-entering .bio,body.page-entering footer { opacity:0; transform:translateY(16px); }
 body.page-entered  header,body.page-entered  section,body.page-entered  .bio,body.page-entered  footer { opacity:1; transform:translateY(0); transition:opacity .5s ease,transform .5s ease; }
