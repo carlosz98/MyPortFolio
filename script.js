@@ -49,12 +49,19 @@ const ascii = (() => {
   const views = [];
   let label = '', running = false, t = 0, last = 0, cols = 0, rows = 0, dpr = 1, started = 0;
   let p = 1, comeIn = 900;                       // p: how far the wave has rolled in (0 -> 1)
+  let appearAt = new Float32Array(0);           // when each character shows up (0..1 of the reveal)
+  let edge = null;                               // the moving outline of the sweep, if there is one
+  const splash = [];                             // drops of spray flying off the crest
+  let crashed = false;
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     cols = Math.ceil(innerWidth / CW); rows = Math.ceil(innerHeight / CH);
     master.width = innerWidth * dpr; master.height = innerHeight * dpr;
     small.width = cols; small.height = rows;
+    // each character gets its own moment to appear: left side first, with some randomness
+    appearAt = new Float32Array(cols * rows);
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) appearAt[y * cols + x] = (x / cols) * 0.55 + Math.random() * 0.45;
   }
 
   // 1. the picture, one pixel per cell: it slides in from the left, and every row is
@@ -70,8 +77,8 @@ const ascii = (() => {
     const band = 1;                                            // each row moves on its own
     for (let y = 0; y < rows; y += band) {
       // the sea moves more than the sky: no sway at the top, the most at the bottom
-      const sway = 0.3 + 1.6 * (y / rows);
-      const shift = Math.sin(y * 0.16 + t * 2.4) * sway * (1 + 3 * (1 - p)) + Math.sin(y * 0.045 - t * 1.3) * sway * 0.8;
+      const sway = 0.8 + 3.5 * (y / rows);
+      const shift = Math.sin(y * 0.16 + t * 3.2) * sway * (1 + 3 * (1 - p)) + Math.sin(y * 0.045 - t * 1.8) * sway;
       const sy = (y - oy) / h * img.naturalHeight, sh = band / h * img.naturalHeight;
       sctx.drawImage(img, 0, sy, img.naturalWidth, sh, ox + shift, y, w, band);
     }
@@ -87,6 +94,7 @@ const ascii = (() => {
   function render() {
     const k = Math.min(1, (performance.now() - started) / comeIn);
     p = 1 - Math.pow(1 - k, 3);                 // ease out: fast at first, then it settles
+    const reveal = Math.min(1.1, (performance.now() - started) / (comeIn * 0.8));   // 0 -> 1 as the letters appear
     // ink on cream in light mode, cream on ink in dark mode
     const ink = document.body.classList.contains('dark') ? '#E9DFC8' : '#2E3A44';
     const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#C84B2F';
@@ -109,9 +117,14 @@ const ascii = (() => {
         for (let x = 0; x < cols; x++) {
           if (label && y === labelRow && x >= x0 - 1 && x <= x0 + text.length) continue;   // a clear strip for the label
           const d = D[y][x];
+          // the reveal: a character only shows once its moment has come, and for a short while
+          // after that it flickers through random letters before settling on the right one
+          const due = appearAt[y * cols + x];
+          if (due > reveal) continue;
+          const fresh = reveal - due < 0.08;
           if (d < 0.06) {
             // foam: now and then a light speck blinks on in the white parts of the water
-            if (y > rows * 0.3 && Math.random() < 0.012) { mctx.globalAlpha = 0.5; mctx.fillText(Math.random() < 0.5 ? '.' : '*', x * CW, y * CH); }
+            if (y > rows * 0.3 && Math.random() < 0.03) { mctx.globalAlpha = 0.5; mctx.fillText(Math.random() < 0.5 ? '.' : '*', x * CW, y * CH); }
             continue;
           }
           // how strongly, and which way, the picture changes around this cell
@@ -124,12 +137,55 @@ const ascii = (() => {
             mctx.globalAlpha = 1;
           } else {
             const i = Math.max(1, Math.min(RAMP.length - 1, Math.round(d * (RAMP.length - 1))));
-            ch = RAMP[i];
+            ch = fresh ? RAMP[1 + ((Math.random() * (RAMP.length - 1)) | 0)] : RAMP[i];
             mctx.globalAlpha = 0.45 + 0.55 * d;
           }
           mctx.fillText(ch, x * CW, y * CH);
         }
       }
+    }
+    // foam along the outline of the wave, and spray thrown off the tip of the lip
+    mctx.globalAlpha = 1;
+    if (edge) {
+      mctx.fillStyle = accent;
+      mctx.font = 'bold 13px "DM Mono", "Courier New", monospace';
+      const curls = ['(', '{', '~', '@', ')', '~', 'o'];
+      const P = edge.pts;
+      for (let i = 1; i < P.length; i++) {
+        const [x1, y1] = P[i - 1], [x2, y2] = P[i];
+        const steps = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1) / 11));
+        for (let j = 0; j < steps; j++) {
+          const x = x1 + (x2 - x1) * j / steps, y = y1 + (y2 - y1) * j / steps;
+          if (y < 0 || y > innerHeight - 2 || x < 0 || x > innerWidth) continue;
+          mctx.fillText(curls[(i + j + ((t * 20) | 0)) % curls.length], x, y);
+        }
+      }
+      if (edge.tip) {
+        // new drops leave the lip going forward and up, then gravity pulls them down
+        for (let n = 0; n < 10; n++) {
+          splash.push({ x: edge.tip[0], y: edge.tip[1], vx: 3 + Math.random() * 9, vy: -3 - Math.random() * 8, life: 1 });
+        }
+        // spray blown off the top of the crest
+        for (let n = 0; n < 6; n++) {
+          splash.push({ x: edge.crest[0] - Math.random() * 120, y: edge.crest[1], vx: Math.random() * 6 - 1, vy: -4 - Math.random() * 7, life: 1 });
+        }
+        // the crash: when the wave lands, a big burst of spray right across the screen
+        if (edge.crash && !crashed) {
+          crashed = true;
+          for (let n = 0; n < 260; n++) {
+            splash.push({ x: Math.random() * innerWidth, y: innerHeight * (0.1 + Math.random() * 0.5),
+                          vx: Math.random() * 10 - 3, vy: -6 - Math.random() * 12, life: 1.4 });
+          }
+        }
+      }
+      mctx.fillStyle = ink;
+    }
+    for (let i = splash.length - 1; i >= 0; i--) {
+      const d = splash[i];
+      d.x += d.vx; d.y += d.vy; d.vy += 0.6; d.life -= 0.04;
+      if (d.life <= 0 || d.y > innerHeight) { splash.splice(i, 1); continue; }
+      mctx.globalAlpha = Math.min(1, d.life);
+      mctx.fillText(d.life > 0.9 ? '@' : d.life > 0.66 ? '*' : d.life > 0.33 ? 'o' : '.', d.x, d.y);
     }
     mctx.globalAlpha = 1;
     if (label) {
@@ -182,25 +238,102 @@ const ascii = (() => {
       running = true;
       requestAnimationFrame(loop);
     },
-    stop() { running = false; }
+    stop() { running = false; },
+    setEdge(fn) { edge = fn; if (!fn) crashed = false; }
   };
 })();
+
+/* ─── WAVE SWEEP (the cream panel arrives as a breaking wave) ─── */
+// The panel's outline is a wave drawn with clip-path and redrawn every frame:
+//   'in'  : a low swell starts at the bottom left, rises as it travels to the right, its crest
+//           curls over into a lip and throws spray ahead of it, until the water covers the page
+//   'out' : the water runs off to the right with a wavy back edge and uncovers the page
+// The ASCII layer draws foam along the outline and the splash flying off the lip.
+function waveSweep(el, dir, ms, done) {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { el.style.clipPath = dir === 'in' ? 'none' : 'inset(0 0 0 100%)'; if (done) done(); return; }
+  const start = performance.now();
+
+  // the outline of a breaking wave at moment k (0 -> 1), as a list of [x, y] points
+  function breaker(k, time) {
+    const W = innerWidth, H = innerHeight;
+    const grow = Math.pow(k, 1.2);                          // rises steadily while it travels
+    const r = 0.22 + 1.05 * grow;                           // how tall the water is (1 = full screen)
+    const y0 = H * (1 - r);                                 // the water line behind the crest
+    const front = -0.02 * W + k * 1.4 * W;                  // where the crest is, left to right
+    const crestH = H * 0.36 * Math.min(1, r + 0.2), lip = W * 0.15 * Math.min(1, r + 0.2), crestW = W * 0.3;
+    const pts = [[0, H]];
+    // the water behind the crest: a gentle surface with ripples
+    for (let i = 0; i <= 12; i++) {
+      const x = (front - crestW) * i / 12;
+      pts.push([x, y0 + 10 * Math.sin(x * 0.02 + time * 7) + 6 * Math.sin(x * 0.05 - time * 11)]);
+    }
+    // the crest standing up, then the lip curling forward and down, hollow underneath
+    pts.push([front - crestW * 0.45, y0 - crestH * 0.55]);
+    pts.push([front - crestW * 0.15, y0 - crestH * 0.9]);
+    pts.push([front, y0 - crestH]);
+    pts.push([front + lip * 0.55, y0 - crestH * 0.92]);
+    pts.push([front + lip * 0.95, y0 - crestH * 0.62]);
+    pts.push([front + lip, y0 - crestH * 0.3]);              // the tip of the lip
+    pts.push([front + lip * 0.78, y0 - crestH * 0.42]);
+    pts.push([front + lip * 0.45, y0 - crestH * 0.55]);      // under the lip
+    pts.push([front + lip * 0.15, y0 - crestH * 0.35]);
+    // the face of the wave going down to the bottom
+    pts.push([front + lip * 0.1, y0 + (H - y0) * 0.35]);
+    pts.push([front + lip * 0.4, H]);
+    return { pts, tip: [front + lip, y0 - crestH * 0.3], crest: [front, y0 - crestH], crash: k > 0.86 };
+  }
+
+  // a wavy edge going down the screen (for 'out')
+  function backEdge(k, time) {
+    const W = innerWidth, H = innerHeight, pad = Math.min(220, W * 0.18), amp = Math.min(110, W * 0.09);
+    const base = -pad + k * (W + pad * 2);
+    const pts = [[W, 0]];
+    for (let i = 0; i <= 28; i++) {
+      const v = i / 28;
+      pts.push([base + amp * Math.sin(v * Math.PI * 2.2 + time * 6) + amp * 0.35 * Math.sin(v * Math.PI * 7 - time * 9)
+                     + amp * (1 - v) * (1 - v), v * H]);
+    }
+    pts.push([W, H]);
+    return { pts, tip: null };
+  }
+
+  function frame(now) {
+    const k = Math.min(1, (now - start) / ms);
+    const time = (now - start) / 1000;
+    const shape = dir === 'in' ? breaker(k, time) : backEdge(1 - Math.pow(1 - k, 3), time);
+    el.style.clipPath = 'polygon(' + shape.pts.map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(', ') + ')';
+    ascii.setEdge(shape);
+    if (k < 1) requestAnimationFrame(frame);
+    else {
+      ascii.setEdge(null);
+      if (dir === 'in') el.style.clipPath = 'none';
+      if (done) done();
+    }
+  }
+  requestAnimationFrame(frame);
+}
 
 /* ─── PAGE LOADER ────────────────────────────────────── */
 const $loader = document.querySelector('.loader');
 if ($loader) {
-  // the middle tile carries the name, the others just the moving field
   const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '').replace('index', 'home');
-  ascii.start([...$loader.querySelectorAll('.loader__tile')], 'carlos zabala / ' + page);
+  ascii.start([$loader], 'carlos zabala / ' + page);
 }
 window.addEventListener('load', () => {
-  if ($loader) $loader.classList.remove('loader--active');
-  setTimeout(() => ascii.stop(), 1500);   // after the tiles have slid away
+  if ($loader) {
+    // the wave carries on to the right and leaves the page behind it
+    setTimeout(() => waveSweep($loader, 'out', 1100, () => {
+      $loader.style.clipPath = 'inset(0 0 0 100%)';   // stays hidden while it shrinks away
+      $loader.classList.remove('loader--active');
+      ascii.stop();
+    }), 350);
+  }
   initAfterLoad();
 });
 // coming back with the browser's Back button: the page is restored with the panel still up
 window.addEventListener('pageshow', e => {
-  if (e.persisted) { transitionOverlay.classList.remove('active'); document.body.classList.remove('page-leaving'); ascii.stop(); }
+  if (e.persisted) { transitionOverlay.classList.remove('active'); transitionOverlay.style.clipPath = ''; document.body.classList.remove('page-leaving'); ascii.stop(); }
 });
 document.querySelectorAll('nav a').forEach(link => {
   link.addEventListener('click', function(e) {
@@ -218,9 +351,11 @@ document.body.appendChild(transitionOverlay);
 
 function pageTransitionOut(href) {
   document.body.classList.add('page-leaving');
-  ascii.start([transitionOverlay], '> ' + href.replace('.html', '').replace('index', 'home'), 480);
+  transitionOverlay.style.clipPath = 'polygon(0 100%, 0 100%, 0 100%)';
   transitionOverlay.classList.add('active');
-  setTimeout(() => { window.location.href = href; }, 520);
+  ascii.start([transitionOverlay], '> ' + href.replace('.html', '').replace('index', 'home'), 900);
+  // the wave rises from the left, curls, crashes over the page, then the next page opens
+  waveSweep(transitionOverlay, 'in', 1100, () => { setTimeout(() => { window.location.href = href; }, 250); });
 }
 
 /* ─── ACTIVE NAV LINK ────────────────────────────────── */
