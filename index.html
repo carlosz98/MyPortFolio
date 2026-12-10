@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="skyline-footer.css">
   <link rel="stylesheet" href="skyline-3d.css">
   <link rel="stylesheet" href="project-cards.css">
+  <link rel="stylesheet" href="github-streak.css">
   <link rel="stylesheet" href="https://unpkg.com/@fortawesome/fontawesome-free@6.2.0/css/brands.min.css">
   <link rel="stylesheet" href="https://unpkg.com/@fortawesome/fontawesome-free@6.2.0/css/solid.min.css">
   <link rel="stylesheet" href="https://unpkg.com/@fortawesome/fontawesome-free@6.2.0/css/fontawesome.min.css">
@@ -99,7 +100,7 @@
       </div>
     </div>
     <div class="resume-teaser-actions">
-      <a class="btn" href="resume/CAZV-RESUME.pdf" download>
+      <a class="btn" href="resume/Carlos_Zabala_Resume.pdf" download>
         <i class="fa-solid fa-download"></i> Download PDF
       </a>
       <a class="resume-btn-ghost" href="resume.html">
@@ -108,6 +109,43 @@
     </div>
   </div>
 </section>
+
+  <!-- ── GITHUB ACTIVITY (github-streak.js) ─────────────── -->
+  <section class="gh-activity reveal" id="github-activity" hidden>
+    <div class="section-header">
+      <h2>GitHub Activity</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="gh-card">
+      <div class="gh-stats">
+        <div class="gh-stat">
+          <span class="gh-num" data-gh="total">0</span>
+          <span class="gh-label">Total Contributions</span>
+          <span class="gh-range" data-gh="total-range"></span>
+        </div>
+        <div class="gh-stat gh-current">
+          <div class="gh-ring">
+            <svg viewBox="0 0 150 150" aria-hidden="true"><circle class="track" cx="75" cy="75" r="68"/><circle class="arc" cx="75" cy="75" r="68"/></svg>
+            <span class="gh-flame"><i class="fa-solid fa-fire"></i></span>
+            <span class="gh-num" data-gh="current">0</span>
+          </div>
+          <span class="gh-label">Current Streak</span>
+          <span class="gh-range" data-gh="current-range"></span>
+        </div>
+        <div class="gh-stat">
+          <span class="gh-num" data-gh="longest">0</span>
+          <span class="gh-label">Longest Streak</span>
+          <span class="gh-range" data-gh="longest-range"></span>
+        </div>
+      </div>
+      <div class="gh-heat-wrap"><div class="gh-heat" role="img" aria-label="Contribution calendar for the last year"></div></div>
+      <div class="gh-foot">
+        <span data-gh="year"></span>
+        <span class="gh-legend">Less <span class="gh-cell" data-l="0"></span><span class="gh-cell" data-l="1"></span><span class="gh-cell" data-l="2"></span><span class="gh-cell" data-l="3"></span><span class="gh-cell" data-l="4"></span> More</span>
+        <span><span data-gh="updated"></span> · <a href="https://github.com/carlosz98" target="_blank" rel="noopener noreferrer">@carlosz98 →</a></span>
+      </div>
+    </div>
+  </section>
 
   <!-- ── RECENT WORK ───────────────────────────────────── -->
   <section class="recent-work">
@@ -990,6 +1028,7 @@
 
   <script src="script.js"></script>
   <script src="project-cards.js"></script>
+  <script src="github-streak.js"></script>
   <script src="skyline-footer.js"></script>
   <script type="module" src="skyline-3d.js"></script>
   <script>

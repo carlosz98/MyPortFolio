@@ -1,0 +1,40 @@
+name: GitHub streak stats
+
+# Refreshes the data behind the "GitHub Activity" card every few hours.
+# The data lives on its own branch (github-stats) so main stays clean and
+# the site reads it straight from raw.githubusercontent.com.
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/github-stats.mjs', '.github/workflows/github-stats.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-stats
+  cancel-in-progress: true
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/github-stats.mjs /tmp/github-stats.json
+      - name: Publish to the github-stats branch
+        run: |
+          cd /tmp && rm -rf pub && mkdir pub && cd pub
+          git init -q -b github-stats
+          cp /tmp/github-stats.json .
+          git add github-stats.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Update GitHub stats"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" github-stats
