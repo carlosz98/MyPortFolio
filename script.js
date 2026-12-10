@@ -380,6 +380,8 @@ function initConstellation() {
       <div id="constellation-tooltip"></div>
     </div>`;
   host.parentNode.insertBefore(section, host);
+  // the 3D skills graph (skills-graph.js) takes over when it's loaded
+  if (window.SKILLS_GRAPH) { window.SKILLS_GRAPH(section, skills, connections, groupColors); return; }
 
   const canvas  = section.querySelector('#constellation-canvas');
   const tooltip = section.querySelector('#constellation-tooltip');
@@ -703,6 +705,9 @@ function initFilterBar() {
     if (btn.classList.contains('skill-chip')) { applyFilter('All'); return; }
     applyFilter(btn.dataset.filter);
   });
+
+  // lets the skills graph link each skill to the project cards that use it
+  window.articleUsesSkill = (art, name) => hasKeyword(textsOf(art), skillMap[name] || [name.toLowerCase()]);
 
   // called by the constellation when a star is clicked
   window.filterProjectsBySkill = name => {
