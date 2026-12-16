@@ -155,6 +155,52 @@
       <div class="section-line"></div>
     </div>
 
+    <article id="project-java86">
+      <div class="article-meta">
+        <h3>JAVA-86 — Retro Java Interview Terminal</h3>
+        <strong>Personal Project · Dec 2026 · New</strong>
+        <p>A practice tool I built to get ready for Java coding interviews, styled like an 80s computer: a beige CRT monitor with a glowing green screen, a boot sequence with machine sounds, and a little coffee cup that brews before the menu appears. You pick problems from a level select, write the method, and a real Java compiler runs the tests right in the browser.</p>
+        <p>It started from my Programiz Pro recursion practice and the LeetCode problems tagged for Intuit, and grew into two versions: a Java Swing desktop app and a live web version on GitHub Pages. Both share the same problem files.</p>
+        <div class="project-update">
+          <span class="project-update-label">Latest update · Dec 2026 · Live web version</span>
+          <p><span class="project-update-head">Real javac in the browser.</span> The web version runs the actual Java compiler inside the page with CheerpJ, a Java virtual machine for the browser. My code wraps your method in a generated test class, compiles it, runs every test with a watchdog thread for infinite loops, and maps compiler errors back to your own line numbers.</p>
+          <p><span class="project-update-head">Curly, the {•‿•} tutor.</span> A curly-brace mascot that lives in the corner of the editor. He blinks, spins his eyes while thinking, explains compile errors and stack overflows in plain English, and bounces when you solve a problem. With a free Gemini key (or a Claude key) he becomes a full AI tutor that points to the line that's wrong and asks questions instead of handing over the answer.</p>
+          <p><span class="project-update-head">Built like a game.</span> Programiz-style tracks from easy to hard, LeetCode-style problem pages, 1 to 3 stars per problem, tracks that unlock as you finish them, Learn mode with fill-in-the-blank starters, Interview mode with a 25-minute timer, a progress report, and a victory screen with code rain.</p>
+          <p><span class="project-update-head">Two ways to look at it.</span> A monitor view with the whole computer on a desk, and a zoomed view where the screen fills the window, switched with a smooth camera-zoom animation. All the sounds (power-on, fan hum, drive clicks, the cup's clink) are generated with the Web Audio API, no audio files.</p>
+          <div class="project-update-media">
+            <figure>
+              <img src="img/java86-boot.jpg" alt="JAVA-86 boot screen inside a beige CRT monitor: the INTRODUCING JAVA-86 commercial with a coffee cup drawn below" loading="lazy">
+              <figcaption>Boot · commercial and coffee cup</figcaption>
+            </figure>
+            <figure>
+              <img src="img/java86-select.jpg" alt="Problem select screen listing the recursion track with stars and locked tracks" loading="lazy">
+              <figcaption>Level select · stars and locks</figcaption>
+            </figure>
+            <figure>
+              <img src="img/java86-victory.jpg" alt="Victory screen reading SOLVED with three stars over falling green code rain" loading="lazy">
+              <figcaption>Solved · stars and code rain</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p>The desktop version is plain Java and Swing with no libraries: it compiles your code with the built-in <code>javax.tools</code> compiler, runs it in a separate JVM with a time limit, and draws the CRT glow, scanlines and bezel with custom painting. Each menu screen extends one abstract base class, so adding a screen is just saying what to draw and what Enter does.</p>
+        <ul>
+          <li>Java · Swing · javax.tools Compiler API</li>
+          <li>OOP · Abstract Classes · Inheritance · Polymorphism</li>
+          <li>Recursion · Stacks · Strings · Memoization</li>
+          <li>HTML · CSS · JavaScript (no framework)</li>
+          <li>CheerpJ (JVM in WebAssembly) · Web Audio API · Canvas</li>
+          <li>Google Gemini API · Claude API</li>
+          <li>localStorage · GitHub Pages · Git</li>
+        </ul>
+        <a href="https://carlosz98.github.io/java86-interview-prep/" target="_blank" rel="noopener noreferrer">Play It Live →</a>
+        <a href="https://github.com/carlosz98/java86-interview-prep" target="_blank" rel="noopener noreferrer">GitHub Repo →</a>
+      </div>
+      <a class="article-media w98-live" href="https://carlosz98.github.io/java86-interview-prep/" target="_blank" rel="noopener noreferrer" aria-label="Open JAVA-86 live">
+        <img src="img/java86.jpg" alt="JAVA-86 running inside a beige CRT monitor: a recursion problem on the left, code on the right, and Curly the curly-brace mascot explaining a missing semicolon on line 5" loading="lazy" width="1280" height="800">
+        <span class="w98-live-cta">Play it live →</span>
+      </a>
+    </article>
+
     <article id="project-voice-of-the-desert">
       <div class="article-meta">
         <h3>Voice of the Desert — Full-Stack Media Website</h3>
