@@ -345,11 +345,11 @@ function initConstellation() {
   if (!host) return;
   const skills = [
     { name: 'C++',           level: 95, group: 'lang',   projects: ['Warm Rain of Summer (UE 5.8, ~19.5k lines)', 'Employee Mgmt', 'GPA Calc', 'HangMan'] },
-    { name: 'Java',          level: 90, group: 'lang',   projects: ['Library System', 'DMV Project', 'Library of Tomorrow (same class design)'] },
+    { name: 'Java',          level: 90, group: 'lang',   projects: ['JAVA-86 Interview Terminal (Swing + javac in the browser)', 'Library System', 'DMV Project', 'Library of Tomorrow (same class design)'] },
     { name: 'C#',            level: 80, group: 'lang',   projects: ['Flappy Bird', 'Gunbound'] },
     { name: 'Kotlin',        level: 85, group: 'lang',   projects: ['Retro Hub (55k+ lines)'] },
     { name: 'SwiftUI',       level: 65, group: 'lang',   projects: ['iOS Win98 App', 'SwiftUI Shop'] },
-    { name: 'HTML/CSS/JS',   level: 85, group: 'web',    projects: ['FLIXDEX — Netflix DB web app', 'Voice of the Desert', 'Library of Tomorrow', 'This Portfolio', 'Win98 Blog', 'PetHome Vet'] },
+    { name: 'HTML/CSS/JS',   level: 85, group: 'web',    projects: ['JAVA-86 web version (CRT UI, Web Audio, CheerpJ)', 'FLIXDEX — Netflix DB web app', 'Voice of the Desert', 'Library of Tomorrow', 'This Portfolio', 'Win98 Blog', 'PetHome Vet'] },
     { name: 'PHP',           level: 68, group: 'web',    projects: ['Library of Tomorrow (PHP + MySQL API)', 'Voice of the Desert (MAC 272 back end)', 'Pet Adoption Center'] },
     { name: 'Node.js',       level: 65, group: 'web',    projects: ['FLIXDEX API — Express + mysql2 (Netflix DB)', 'Netflix DB data-cleaning pipeline', 'MAC 272 coursework (Web Dev II)'] },
     { name: 'SQL',           level: 88, group: 'data',   projects: ['Netflix DB — 3NF schema, views, procedures, trigger', 'Library of Tomorrow (SQLite + MySQL)', 'Voice of the Desert (Cloud SQL, next)'] },
@@ -359,8 +359,8 @@ function initConstellation() {
     { name: 'GCP',           level: 75, group: 'data',   projects: ['Netflix DB (Cloud SQL, Auth Proxy, Compute Engine, Storage)', 'Retro Hub (Cloud Functions)', 'Voice of the Desert (Cloud SQL + Storage)'] },
     { name: 'Firebase',      level: 78, group: 'data',   projects: ['Retro Hub', 'Win98 Blog DevFeed'] },
     { name: 'OOP',           level: 95, group: 'cs',     projects: ['All Projects'] },
-    { name: 'Data Structs',  level: 88, group: 'cs',     projects: ['Library System', 'DMV'] },
-    { name: 'Algorithms',    level: 85, group: 'cs',     projects: ['GPA Calc', 'Employee Mgmt'] },
+    { name: 'Data Structs',  level: 88, group: 'cs',     projects: ['JAVA-86 (stacks, arrays, strings)', 'Library System', 'DMV'] },
+    { name: 'Algorithms',    level: 85, group: 'cs',     projects: ['JAVA-86 (recursion, memoization, interview problems)', 'GPA Calc', 'Employee Mgmt'] },
     { name: 'Python',        level: 70, group: 'lang',   projects: ['The MP3 Wizard (PyQt6 desktop app)', 'SpotifyConverted for Zune (Sunnify fork)', 'Netflix DB v1 (pymysql ingestion)'] },
     { name: 'React',         level: 78, group: 'web',    projects: ['Voice of the Desert', 'Library of Tomorrow', 'Win98 Blog'] },
     { name: 'TypeScript',    level: 60, group: 'web',    projects: ['Library of Tomorrow'] },
@@ -920,7 +920,7 @@ function initCounters() {
   const workHeader = document.querySelector('.recent-work .section-header');
   if (!workHeader) return;
   const stats = [
-    {label:'Projects',value:23,suffix:''},
+    {label:'Projects',value:24,suffix:''},
     {label:'Languages',value:9,suffix:''},
     {label:'Certificates',value:9,suffix:''},
     {label:'Commits',value:200,suffix:'+'},
