@@ -1,15 +1,11 @@
 /* ═══════════════════════════════════════════════════════
-   RESUME TAGS (keycaps.js) — same pressed-in pills as before, with a
-   touch of life: they pop in one by one when the card scrolls into
-   view, and now and then a soft light glides across them
+   RESUME TAGS (keycaps.js) — the tags keep their normal look and hover;
+   they only pop in one by one when the card scrolls into view
    ═══════════════════════════════════════════════════════ */
-/* pop in */
-.resume-teaser-pills.keys-ready span { opacity: 0; transform: translateY(6px) scale(.94); }
-.resume-teaser-pills.keys-ready span.typed { animation: tag-in .5s cubic-bezier(.3,1.5,.5,1) forwards; }
-.resume-teaser-pills.keys-ready span.settled { animation: none; opacity: 1; transform: none; }
-.resume-teaser-pills.keys-ready span.settled:hover { transform: translateY(-2px); }
-@keyframes tag-in { 0% { opacity: 0; transform: translateY(6px) scale(.94); } 60% { opacity: 1; transform: translateY(-2px) scale(1.03); } 100% { opacity: 1; transform: none; } }
+.resume-teaser-pills span.tag-wait { opacity: 0; transform: translateY(6px); }
+.resume-teaser-pills span.tag-pop { animation: tag-in .45s cubic-bezier(.3,1.4,.5,1) both; }
+@keyframes tag-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .resume-teaser-pills.keys-ready span { opacity: 1; transform: none; }
-  .resume-teaser-pills.keys-ready span.typed { animation: none; }
+  .resume-teaser-pills span.tag-wait { opacity: 1; transform: none; }
+  .resume-teaser-pills span.tag-pop { animation: none; }
 }
