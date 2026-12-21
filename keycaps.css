@@ -1,11 +1,16 @@
 /* ═══════════════════════════════════════════════════════
    RESUME TAGS (keycaps.js) — the tags keep their normal look and hover;
-   they only pop in one by one when the card scrolls into view
+   they only appear one by one, each label typing itself in, as the card
+   comes into view
    ═══════════════════════════════════════════════════════ */
 .resume-teaser-pills span.tag-wait { opacity: 0; transform: translateY(6px); }
-.resume-teaser-pills span.tag-pop { animation: tag-in .45s cubic-bezier(.3,1.4,.5,1) both; }
+.resume-teaser-pills span.tag-pop { animation: tag-in .4s cubic-bezier(.3,1.4,.5,1) both; }
 @keyframes tag-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* little cursor while a label types */
+.resume-teaser-pills span.tag-typing::after { content: ''; display: inline-block; width: .45em; height: 1em; margin-left: 2px; vertical-align: -2px;
+  background: currentColor; animation: tag-caret .45s steps(2) infinite; }
+@keyframes tag-caret { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .resume-teaser-pills span.tag-wait { opacity: 1; transform: none; }
-  .resume-teaser-pills span.tag-pop { animation: none; }
+  .resume-teaser-pills span.tag-pop, .resume-teaser-pills span.tag-typing::after { animation: none; }
 }
