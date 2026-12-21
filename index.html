@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="project-cards.css">
   <link rel="stylesheet" href="github-streak.css">
   <link rel="stylesheet" href="skills-graph.css">
+  <link rel="stylesheet" href="bio-printer.css">
   <link rel="stylesheet" href="https://unpkg.com/@fortawesome/fontawesome-free@6.2.0/css/brands.min.css">
   <link rel="stylesheet" href="https://unpkg.com/@fortawesome/fontawesome-free@6.2.0/css/solid.min.css">
   <link rel="stylesheet" href="https://unpkg.com/@fortawesome/fontawesome-free@6.2.0/css/fontawesome.min.css">
@@ -66,8 +67,28 @@
     <div class="bio-text">
       <span class="status-badge"><span class="dot"></span>Open to opportunities</span>
       <h2>Programmer &amp; Software Developer</h2>
-      <p>Just completed all my coursework in Programming &amp; Software Development at LaGuardia Community College, and my AAS is now awaiting graduation (December 2026). Strong foundation in C++, Java, C# and Kotlin, with a focus on OOP, Data Structures, and Algorithms.</p>
-      <p>My biggest project is <a href="#project-retrohub" class="bio-link">RetroHub</a>, a full social platform for retro gaming, built for Android with Kotlin, Jetpack Compose, and Firebase, and now live on the web too. I also develop games in Unreal Engine 5 and Unity, and I'm now building full-stack web apps with PHP, Node.js, and MySQL on Google Cloud. In my free time I explore new tech, listen to music, and collect retro hardware.</p>
+      <p class="bio-lead">I'm a full-stack developer who just finished all my coursework at LaGuardia Community College, with my AAS awaiting graduation in December 2026. I'm strongest in Java, SQL and C++, and I recently finished <a href="#project-voice-of-the-desert" class="bio-link">Voice of the Desert</a>, a bilingual media site for a real client, now live on Google Cloud.</p>
+      <!-- the rest of the bio comes out of a little dot-matrix printer (bio-printer.js) -->
+      <div class="bio-printer">
+        <button type="button" class="bp-slot" aria-expanded="false" aria-controls="bio-paper">
+          <span class="bp-led" aria-hidden="true"></span>
+          <span class="bp-label">PRINT <b>about_carlos.txt</b></span>
+          <span class="bp-key" aria-hidden="true">pull ↓</span>
+          <span class="bp-mouth" aria-hidden="true"></span>
+        </button>
+        <div class="bp-paper" id="bio-paper" hidden>
+          <div class="bp-sheet">
+            <div class="bp-hdr"><span>ABOUT_CARLOS.TXT</span><span class="bp-date">12/21/2026</span><span>PG 1</span></div>
+            <p>I like building things end to end: the database, the back end, and the part people actually click on. The live Voice of the Desert is a full PHP and MySQL application running on Google Cloud (Cloud Run and Cloud SQL), and there's a React version on GitHub Pages too.</p>
+            <p>My biggest personal project is <a href="#project-retrohub" class="bio-link">RetroHub</a>, a social platform for retro gamers that started as an Android app (Kotlin, Jetpack Compose, Firebase) and now runs on the web too.</p>
+            <p>To sharpen my Java for interviews, I built <a href="#project-java86" class="bio-link">JAVA-86</a>, a retro green-screen practice terminal with game-style problem tracks and a curly-brace tutor named Curly. I also make games in Unreal Engine 5 and Unity, and I spent five years teaching programming to high school students.</p>
+            <p>Away from the keyboard, I collect retro hardware and keep old tech running.</p>
+            <div class="bp-end">-- END OF FILE --</div>
+            <span class="bp-head" aria-hidden="true"></span>
+          </div>
+          <button type="button" class="bp-tear">✂ tear off</button>
+        </div>
+      </div>
       <a class="btn" href="https://github.com/carlosz98?tab=repositories" target="_blank" rel="noopener noreferrer">
         <i class="fa-brands fa-github"></i> View GitHub
       </a>
@@ -1078,6 +1099,7 @@
   <script src="script.js"></script>
   <script src="project-cards.js"></script>
   <script src="github-streak.js"></script>
+  <script src="bio-printer.js"></script>
   <script src="skyline-footer.js"></script>
   <script type="module" src="skyline-3d.js"></script>
   <script>
