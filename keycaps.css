@@ -1,0 +1,15 @@
+/* ═══════════════════════════════════════════════════════
+   RESUME TAGS (keycaps.js) — same pressed-in pills as before, with a
+   touch of life: they pop in one by one when the card scrolls into
+   view, and now and then a soft light glides across them
+   ═══════════════════════════════════════════════════════ */
+/* pop in */
+.resume-teaser-pills.keys-ready span { opacity: 0; transform: translateY(6px) scale(.94); }
+.resume-teaser-pills.keys-ready span.typed { animation: tag-in .5s cubic-bezier(.3,1.5,.5,1) forwards; }
+.resume-teaser-pills.keys-ready span.settled { animation: none; opacity: 1; transform: none; }
+.resume-teaser-pills.keys-ready span.settled:hover { transform: translateY(-2px); }
+@keyframes tag-in { 0% { opacity: 0; transform: translateY(6px) scale(.94); } 60% { opacity: 1; transform: translateY(-2px) scale(1.03); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .resume-teaser-pills.keys-ready span { opacity: 1; transform: none; }
+  .resume-teaser-pills.keys-ready span.typed { animation: none; }
+}
