@@ -349,7 +349,7 @@ function initConstellation() {
     { name: 'C#',            level: 80, group: 'lang',   projects: ['Flappy Bird', 'Gunbound'] },
     { name: 'Kotlin',        level: 85, group: 'lang',   projects: ['Retro Hub (55k+ lines)'] },
     { name: 'SwiftUI',       level: 65, group: 'lang',   projects: ['iOS Win98 App', 'SwiftUI Shop'] },
-    { name: 'HTML/CSS/JS',   level: 85, group: 'web',    projects: ['JAVA-86 web version (CRT UI, Web Audio, CheerpJ)', 'FLIXDEX — Netflix DB web app', 'Voice of the Desert', 'Library of Tomorrow', 'This Portfolio', 'Win98 Blog', 'PetHome Vet'] },
+    { name: 'HTML/CSS/JS',   level: 85, group: 'web',    projects: ['Aero Weather (live weather app, glass UI, Web Audio music)', 'JAVA-86 web version (CRT UI, Web Audio, CheerpJ)', 'FLIXDEX — Netflix DB web app', 'Voice of the Desert', 'Library of Tomorrow', 'This Portfolio', 'Win98 Blog', 'PetHome Vet'] },
     { name: 'PHP',           level: 68, group: 'web',    projects: ['Library of Tomorrow (PHP + MySQL API)', 'Voice of the Desert (MAC 272 back end)', 'Pet Adoption Center'] },
     { name: 'Node.js',       level: 65, group: 'web',    projects: ['FLIXDEX API — Express + mysql2 (Netflix DB)', 'Netflix DB data-cleaning pipeline', 'MAC 272 coursework (Web Dev II)'] },
     { name: 'SQL',           level: 88, group: 'data',   projects: ['Netflix DB — 3NF schema, views, procedures, trigger', 'Library of Tomorrow (SQLite + MySQL)', 'Voice of the Desert (Cloud SQL, next)'] },
@@ -364,10 +364,11 @@ function initConstellation() {
     { name: 'Python',        level: 70, group: 'lang',   projects: ['The MP3 Wizard (PyQt6 desktop app)', 'SpotifyConverted for Zune (Sunnify fork)', 'Netflix DB v1 (pymysql ingestion)'] },
     { name: 'React',         level: 78, group: 'web',    projects: ['Voice of the Desert', 'Library of Tomorrow', 'Win98 Blog'] },
     { name: 'TypeScript',    level: 60, group: 'web',    projects: ['Library of Tomorrow'] },
-    { name: 'Git/GitHub',    level: 85, group: 'cs',     projects: ['Every project', 'GitHub Actions + Pages deploys'] },
+    { name: 'Git/GitHub',    level: 85, group: 'cs',     projects: ['Every project', 'GitHub Actions + Pages deploys', 'Aero Weather (GitHub Pages)'] },
     { name: 'Three.js',      level: 62, group: 'web',    projects: ['This Portfolio — 3D Queens skyline footer (WebGL)'] },
+    { name: 'REST APIs',     level: 80, group: 'web',    projects: ['Aero Weather (Open-Meteo, NWS, RainViewer, MTA)', 'FLIXDEX API (Express)', 'Retro Hub (IGDB, YouTube, Twitch, GNews)', 'Win98 Blog (GNews)'] },
   ];
-  const connections = [[0,14],[0,16],[1,14],[1,15],[2,14],[3,11],[5,12],[8,12],[8,13],[9,10],[11,13],[14,15],[14,16],[15,16],[6,8],[5,6],[5,7],[7,12],[6,7],[6,12],[7,8],[17,14],[17,16],[18,5],[18,19],[19,5],[18,13],[18,7],[20,5],[20,3],[20,14],[21,5],[21,18],[21,10],[17,8],[5,8],[7,13]];
+  const connections = [[0,14],[0,16],[1,14],[1,15],[2,14],[3,11],[5,12],[8,12],[8,13],[9,10],[11,13],[14,15],[14,16],[15,16],[6,8],[5,6],[5,7],[7,12],[6,7],[6,12],[7,8],[17,14],[17,16],[18,5],[18,19],[19,5],[18,13],[18,7],[20,5],[20,3],[20,14],[21,5],[21,18],[21,10],[17,8],[5,8],[7,13],[22,5],[22,7],[22,3]];
   const groupColors = { lang:'#C84B2F', web:'#2D7A8A', data:'#7A4A8A', engine:'#4A8A2D', mobile:'#8A6A2D', cs:'#8A2D4A' };
 
   const section = document.createElement('section');
@@ -663,6 +664,7 @@ function initFilterBar() {
     'Algorithms':['algorithm','weighted averages','procedural','random word','physics','pathfinding','song-matching'],
     'Python':['python'],
     'React':['react'], 'TypeScript':['typescript'], 'Git/GitHub':['git','github','github actions','github pages','version control'], 'Three.js':['three.js','threejs','webgl'],
+    'REST APIs':['rest api','apis','open-meteo','igdb','gnews'],
   };
   const bar = document.createElement('div');
   bar.id = 'filter-bar';
