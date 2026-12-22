@@ -180,7 +180,7 @@
         <h3>Aero Weather — Frutiger Aero Weather App</h3>
         <strong>Personal Project · Dec 2026 · Live</strong>
         <p>A working weather app with two looks, running on live data. The Aero view is glossy Frutiger Aero glass: the city name in huge chrome lettering, a glass globe with a skyline floating in the sky, soap bubbles drifting with the real wind, and the next 24 hours as glass orbs on a rail. The Broadcast view flips it into a full-screen late-night "Local on the 8s" TV loop on an old CRT picture, with live station reports and its own jazz soundtrack.</p>
-        <p>It's built to be useful every morning: what to wear, whether you need an umbrella and when, the best time to go out, a commute check with the forecast for when you leave and come back plus live subway status, rain in the next two hours, live radar, official weather alerts, hour-by-hour charts and an outing planner. About 2,800 lines of hand-written HTML, CSS and JavaScript with no framework; a native iOS version in SwiftUI is next.</p>
+        <p>It's built to be useful every morning: what to wear, whether you need an umbrella and when, the best time to go out, a commute check with the forecast for when you leave and come back plus live subway status, rain in the next two hours, live radar, official weather alerts, hour-by-hour charts and an outing planner. About 2,800 lines of hand-written HTML, CSS and JavaScript with no framework. There's also a native iPhone version (see the next project).</p>
         <div class="project-update">
           <span class="project-update-label">Latest update · Dec 2026 · Live data</span>
           <p><span class="project-update-head">Real data from five services, no keys.</span> Forecasts, air quality, city search and 35 years of history from Open-Meteo; official alerts and live station observations from the National Weather Service; the last two hours of radar from RainViewer on a Leaflet map; and subway status from the MTA. °F/°C, saved cities and commute settings are remembered in the browser.</p>
@@ -216,6 +216,47 @@
       <a class="article-media w98-live" href="https://carlosz98.github.io/aero-weather/" target="_blank" rel="noopener noreferrer" aria-label="Open Aero Weather">
         <img src="img/aero-weather.jpg" alt="Aero Weather: queens in huge glossy lettering over a bright blue sky with a glass globe holding a skyline, soap bubbles, a glowing sun and green hills" loading="lazy" width="1280" height="800">
         <span class="w98-live-cta">Open the app →</span>
+      </a>
+    </article>
+
+    <article id="project-aero-weather-ios">
+      <div class="article-meta">
+        <h3>Aero Weather for iPhone — Native SwiftUI App</h3>
+        <strong>Personal Project · Dec 2026 · New</strong>
+        <p>The native iPhone and iPad version of Aero Weather, written from scratch in SwiftUI. It keeps both looks: the glossy Frutiger Aero view and the retro late-night "Local on the 8s" TV broadcast, here filling the phone screen upright or sideways with a written forecast, a 3-day outlook, real National Weather Service station readings, a travel forecast, a crawl and its jazz soundtrack, all on an old-TV picture.</p>
+        <p>Everything runs on the same live data as the web app: forecasts, radar, official alerts, air quality, subway status and Holiday NYC spots with crowd charts from MTA subway ridership. Unlike the website, it sends real phone notifications (rain about to start, a morning summary, freezing nights, severe weather, transit delays) and checks the sky in the background. About 5,200 lines of Swift.</p>
+        <div class="project-update">
+          <span class="project-update-label">How it's built</span>
+          <p><span class="project-update-head">The TV picture in pure SwiftUI.</span> The old-CRT look is made by splitting the screen into red, green and blue copies that drift apart, softening them with blur and a glow, then laying scanlines, a phosphor mask, TV snow, a rolling hum bar and dark corners on top. Forecast text shrinks to fit the panel with ViewThatFits.</p>
+          <p><span class="project-update-head">Radar past its limits.</span> RainViewer only serves radar up to zoom level 7, so a custom MapKit tile overlay cuts the right piece out of the level-7 tile and scales it up when you zoom in closer.</p>
+          <p><span class="project-update-head">A living sky.</span> Bubbles, sparkles, fireflies, glass snow and rain are drawn every frame in a SwiftUI Canvas and drift with the real wind; tap a bubble to pop it. Glass panes, Windows 7 buttons and glossy orbs are custom SwiftUI styles.</p>
+          <div class="project-update-media">
+            <figure>
+              <img src="img/aero-weather-ios-text.jpg" alt="The TV view on an iPhone: a Local Forecast page with the forecast in blocky white capitals" loading="lazy">
+              <figcaption>Local Forecast</figcaption>
+            </figure>
+            <figure>
+              <img src="img/aero-weather-ios-travel.jpg" alt="The TV view on an iPhone: a Travel Forecast table for six cities" loading="lazy">
+              <figcaption>Travel Forecast</figcaption>
+            </figure>
+            <figure>
+              <img src="img/aero-weather-ios-aero.jpg" alt="The Frutiger Aero view on an iPhone: queens in huge glossy lettering over a blue sky with the glass globe and sun" loading="lazy">
+              <figcaption>The Aero view</figcaption>
+            </figure>
+          </div>
+        </div>
+        <ul>
+          <li>Swift · SwiftUI (iOS 17)</li>
+          <li>Observation · async/await</li>
+          <li>MapKit · Custom tile overlays</li>
+          <li>Canvas · TimelineView animation</li>
+          <li>AVFoundation · UserNotifications · Background refresh</li>
+          <li>REST APIs: Open-Meteo · NWS · RainViewer · MTA</li>
+        </ul>
+        <a href="https://github.com/carlosz98/aero-weather-ios" target="_blank" rel="noopener noreferrer">GitHub Repo →</a>
+      </div>
+      <a class="article-media" href="https://github.com/carlosz98/aero-weather-ios" target="_blank" rel="noopener noreferrer" aria-label="Aero Weather for iPhone on GitHub">
+        <img src="img/aero-weather-ios.jpg" alt="Three iPhones on a purple-to-orange background: the retro TV view's Local Forecast and Extended Forecast pages, and the glossy Frutiger Aero view" loading="lazy" width="1280" height="800">
       </a>
     </article>
 
@@ -1037,7 +1078,7 @@
           <div class="timeline-label">Skills learned</div>
           <ul class="timeline-skills"><li>Swift · SwiftUI</li><li>Xcode</li><li>Storyboards</li><li>Navigation</li><li>iCloud</li><li>SQLite</li></ul>
           <div class="timeline-label">Related projects</div>
-          <div class="timeline-projects"><a href="#project-ios-win98">iOS Win98 App →</a><a href="#project-swiftui-shop">SwiftUI Shop →</a></div>
+          <div class="timeline-projects"><a href="#project-aero-weather-ios">Aero Weather for iPhone →</a><a href="#project-ios-win98">iOS Win98 App →</a><a href="#project-swiftui-shop">SwiftUI Shop →</a></div>
         </div>
       </div>
       <div class="timeline-item is-right">
