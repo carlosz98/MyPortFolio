@@ -81,7 +81,7 @@
 .project-panel-close:hover { box-shadow: var(--nm-in-sm); color: var(--accent); }
 .project-panel article { display: flex !important; flex-direction: column; padding: 0 !important; border: none !important; box-shadow: none !important; background: none !important; }
 .project-panel article::before { display: none !important; }
-.project-panel .article-media { order: -1; margin: .6rem 0 1.4rem; }
+.project-panel .article-media { order: -1; margin: .6rem 0 1.4rem; flex-shrink: 0; }
 .project-panel .article-media iframe, .project-panel .article-media video, .project-panel .article-media img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
 .project-panel .article-meta ul li { display: inline-block !important; }
 .project-panel .card-actions, .project-panel .article-expand-btn { display: none !important; }
