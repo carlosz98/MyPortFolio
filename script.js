@@ -344,7 +344,7 @@ function initConstellation() {
   const host = document.querySelector('.recent-work');
   if (!host) return;
   const skills = [
-    { name: 'C++',           level: 95, group: 'lang',   projects: ['Warm Rain of Summer (UE 5.8, ~19.5k lines)', 'Employee Mgmt', 'GPA Calc', 'HangMan'] },
+    { name: 'C++',           level: 95, group: 'lang',   projects: ['Warm Rain of Summer (UE 5.8)', 'Employee Mgmt', 'GPA Calc', 'HangMan'] },
     { name: 'Java',          level: 90, group: 'lang',   projects: ['JAVA-86 Interview Terminal (Swing + javac in the browser)', 'Library System', 'DMV Project', 'Library of Tomorrow (same class design)'] },
     { name: 'C#',            level: 80, group: 'lang',   projects: ['Flappy Bird', 'Gunbound'] },
     { name: 'Kotlin',        level: 85, group: 'lang',   projects: ['Retro Hub (55k+ lines)'] },
@@ -354,7 +354,7 @@ function initConstellation() {
     { name: 'Node.js',       level: 65, group: 'web',    projects: ['FLIXDEX API — Express + mysql2 (Netflix DB)', 'Netflix DB data-cleaning pipeline', 'MAC 272 coursework (Web Dev II)'] },
     { name: 'SQL',           level: 88, group: 'data',   projects: ['Netflix DB — 3NF schema, views, procedures, trigger', 'Library of Tomorrow (SQLite + MySQL)', 'Voice of the Desert (Cloud SQL, next)'] },
     { name: 'Unity',         level: 78, group: 'engine', projects: ['Flappy Bird', 'Gunbound', 'Pixel City'] },
-    { name: 'Unreal Engine', level: 72, group: 'engine', projects: ['Warm Rain of Summer (UE 5.8 · C++)'] },
+    { name: 'Unreal Engine', level: 72, group: 'engine', projects: ['Warm Rain of Summer (UE 5.8 · C++ · crowds, traffic, monster AI)'] },
     { name: 'Android',       level: 85, group: 'mobile', projects: ['Retro Hub — Compose, MVVM, FCM'] },
     { name: 'GCP',           level: 75, group: 'data',   projects: ['Netflix DB (Cloud SQL, Auth Proxy, Compute Engine, Storage)', 'Retro Hub (Cloud Functions)', 'Voice of the Desert (Cloud SQL + Storage)'] },
     { name: 'Firebase',      level: 78, group: 'data',   projects: ['Retro Hub', 'Win98 Blog DevFeed'] },
@@ -1040,8 +1040,8 @@ const PROJECT_DETAILS = {
   },
   'Warm Rain of Summer — Unreal Engine 5': {
     problem:   'I wanted to make a game about slowing down: a long trip through real places in Bolivia and South America where the camera, the road and two animal companions carry the story instead of combat.',
-    learned:   'Prototyping fast in Unity, then moving the whole game to Unreal Engine 5.8 in C++: vehicles, companions, a save system, day/night and weather, Megascans streets placed from code, and roads traced from real OpenStreetMap routes.',
-    challenge: 'Making flat pixel-art characters belong in a realistic 3D world, with a lit sprite shader so they catch the same sun, shadow and rim light as everything around them.',
+    learned:   'Prototyping fast in Unity, then moving the whole game to Unreal Engine 5.8 in C++: vehicles, companions, a save system, day/night and weather, Megascans streets placed from code, roads traced from real OpenStreetMap routes, and a rainy New York with crowds, traffic lights, a subway ride and shops you can enter.',
+    challenge: 'Making hand-drawn monsters feel alive in a realistic city: they have to see you, step around people, wait at red lights, climb over what is low, walk around what is tall, and never slide through a wall.',
   },
   '2D Pixel Art City — Unity': {
     problem:   'Create a 2D city that feels alive rather than a static backdrop, entirely from custom pixel art.',
