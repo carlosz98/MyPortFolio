@@ -926,10 +926,10 @@ function initCounters() {
   const workHeader = document.querySelector('.recent-work .section-header');
   if (!workHeader) return;
   const stats = [
-    {label:'Projects',value:25,suffix:''},
-    {label:'Languages',value:9,suffix:''},
+    {label:'Projects',value:document.querySelectorAll('.recent-work article[id]').length,suffix:''},   // counts the cards, so it is always right
+    {label:'Languages',value:10,suffix:''},
     {label:'Certificates',value:9,suffix:''},
-    {label:'Commits',value:200,suffix:'+'},
+    {label:'Commits',value:470,suffix:'+'},
   ];
   const strip = document.createElement('div');
   strip.id = 'stat-strip';
