@@ -1,15 +1,14 @@
 name: GitHub streak stats
 
-# Refreshes the data behind the "GitHub Activity" card every few hours.
+# Refreshes the data behind the "GitHub Activity" card every 20 minutes and after every push here.
 # The data lives on its own branch (github-stats) so main stays clean and
 # the site reads it straight from raw.githubusercontent.com.
 on:
   schedule:
-    - cron: '23 */6 * * *'
+    - cron: '7,27,47 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/github-stats.mjs', '.github/workflows/github-stats.yml']
 
 permissions:
   contents: write
