@@ -344,20 +344,20 @@ function initConstellation() {
   const host = document.querySelector('.recent-work');
   if (!host) return;
   const skills = [
-    { name: 'C++',           level: 95, group: 'lang',   projects: ['Warm Rain of Summer (UE 5.8)', 'Employee Mgmt', 'GPA Calc', 'HangMan'] },
+    { name: 'C++',           level: 95, group: 'lang',   projects: ['Warm Rain of Summer (UE 5.8 game code)', 'PlumbBob Vita (C++17 engine for PS Vita)', 'Employee Mgmt', 'GPA Calc', 'HangMan'] },
     { name: 'Java',          level: 90, group: 'lang',   projects: ['JAVA-86 Interview Terminal (Swing + javac in the browser)', 'Library System', 'DMV Project', 'Library of Tomorrow (same class design)'] },
-    { name: 'C#',            level: 80, group: 'lang',   projects: ['Flappy Bird', 'Gunbound'] },
+    { name: 'C#',            level: 80, group: 'lang',   projects: ['GunBound Replica (Unity 6, ~3,000 lines)', 'Flappy Bird', 'Pixel City'] },
     { name: 'Kotlin',        level: 85, group: 'lang',   projects: ['Retro Hub (55k+ lines)'] },
     { name: 'SwiftUI',       level: 75, group: 'lang',   projects: ['Aero Weather for iPhone (Canvas, MapKit, AVFoundation, notifications)', 'iOS Win98 App', 'SwiftUI Shop'] },
-    { name: 'HTML/CSS/JS',   level: 85, group: 'web',    projects: ['Aero Weather (live weather app, glass UI, Web Audio music)', 'JAVA-86 web version (CRT UI, Web Audio, CheerpJ)', 'FLIXDEX — Netflix DB web app', 'Voice of the Desert', 'Library of Tomorrow', 'This Portfolio', 'Win98 Blog', 'PetHome Vet'] },
-    { name: 'PHP',           level: 68, group: 'web',    projects: ['Library of Tomorrow (PHP + MySQL API)', 'Voice of the Desert (MAC 272 back end)', 'Pet Adoption Center'] },
-    { name: 'Node.js',       level: 65, group: 'web',    projects: ['FLIXDEX API — Express + mysql2 (Netflix DB)', 'Netflix DB data-cleaning pipeline', 'MAC 272 coursework (Web Dev II)'] },
-    { name: 'SQL',           level: 88, group: 'data',   projects: ['Netflix DB — 3NF schema, views, procedures, trigger', 'Library of Tomorrow (SQLite + MySQL)', 'Voice of the Desert (Cloud SQL, next)'] },
-    { name: 'Unity',         level: 78, group: 'engine', projects: ['Flappy Bird', 'Gunbound', 'Pixel City'] },
-    { name: 'Unreal Engine', level: 72, group: 'engine', projects: ['Warm Rain of Summer (UE 5.8 · C++ · crowds, traffic, monster AI)'] },
+    { name: 'HTML/CSS/JS',   level: 85, group: 'web',    projects: ['Aero Weather (live weather app, glass UI, Web Audio music)', 'JAVA-86 web version (CRT UI, Web Audio, CheerpJ)', 'RetroHub Web (full site, ES modules)', 'FLIXDEX — Netflix DB web app', 'Voice of the Desert', 'Library of Tomorrow', 'This Portfolio', 'Win98 Blog', 'PetHome Vet'] },
+    { name: 'PHP',           level: 68, group: 'web',    projects: ['Voice of the Desert (PHP 8 back end, sessions and roles)', 'Library of Tomorrow (PHP + MySQL API)', 'Pet Adoption Center'] },
+    { name: 'Node.js',       level: 65, group: 'web',    projects: ['FLIXDEX API — Express + mysql2 (Netflix DB)', 'Retro Hub Cloud Functions (Node 22)', 'Netflix DB data-cleaning pipeline', 'MAC 272 coursework (Web Dev II)'] },
+    { name: 'SQL',           level: 88, group: 'data',   projects: ['Netflix DB — 3NF schema, views, procedures, trigger', 'Library of Tomorrow (SQLite + MySQL)', 'Voice of the Desert (13-table 3NF schema)'] },
+    { name: 'Unity',         level: 78, group: 'engine', projects: ['GunBound Replica (Unity 6)', 'Flappy Bird', 'Pixel City'] },
+    { name: 'Unreal Engine', level: 72, group: 'engine', projects: ['Warm Rain of Summer (UE 5.8 · C++ · Lumen, Nanite, rain, crowds, traffic, quality presets)'] },
     { name: 'Android',       level: 85, group: 'mobile', projects: ['Retro Hub — Compose, MVVM, FCM'] },
-    { name: 'GCP',           level: 75, group: 'data',   projects: ['Netflix DB (Cloud SQL, Auth Proxy, Compute Engine, Storage)', 'Retro Hub (Cloud Functions)', 'Voice of the Desert (Cloud SQL + Storage)'] },
-    { name: 'Firebase',      level: 78, group: 'data',   projects: ['Retro Hub', 'Win98 Blog DevFeed'] },
+    { name: 'GCP',           level: 75, group: 'data',   projects: ['Netflix DB (Cloud SQL, Auth Proxy, Compute Engine, Storage)', 'Retro Hub (Cloud Functions)', 'Voice of the Desert (Cloud Run, Cloud SQL, Storage, Cloud Build)'] },
+    { name: 'Firebase',      level: 78, group: 'data',   projects: ['Retro Hub (Android)', 'RetroHub Web (Auth, Firestore, Hosting)', 'Win98 Blog (DevFeed and Scrapbook)'] },
     { name: 'OOP',           level: 95, group: 'cs',     projects: ['All Projects'] },
     { name: 'Data Structs',  level: 88, group: 'cs',     projects: ['JAVA-86 (stacks, arrays, strings)', 'Library System', 'DMV'] },
     { name: 'Algorithms',    level: 85, group: 'cs',     projects: ['JAVA-86 (recursion, memoization, interview problems)', 'GPA Calc', 'Employee Mgmt'] },
@@ -365,10 +365,13 @@ function initConstellation() {
     { name: 'React',         level: 78, group: 'web',    projects: ['Voice of the Desert', 'Library of Tomorrow', 'Win98 Blog'] },
     { name: 'TypeScript',    level: 60, group: 'web',    projects: ['Library of Tomorrow'] },
     { name: 'Git/GitHub',    level: 85, group: 'cs',     projects: ['Every project', 'GitHub Actions + Pages deploys', 'Aero Weather (GitHub Pages + iOS repo)'] },
-    { name: 'Three.js',      level: 62, group: 'web',    projects: ['This Portfolio — 3D Queens skyline footer (WebGL)'] },
+    { name: 'Three.js',      level: 62, group: 'web',    projects: ['This Portfolio — 3D Queens skyline footer (WebGL)', 'RetroHub Web'] },
     { name: 'REST APIs',     level: 80, group: 'web',    projects: ['Aero Weather web + iOS (Open-Meteo, NWS, RainViewer, MTA, NY Open Data)', 'FLIXDEX API (Express)', 'Retro Hub (IGDB, YouTube, Twitch, GNews)', 'Win98 Blog (GNews)'] },
+    { name: 'Docker',        level: 55, group: 'data',   projects: ['Voice of the Desert (container on Cloud Run, Cloud Build)'] },
+    { name: 'Game AI',       level: 70, group: 'engine', projects: ['Warm Rain of Summer (crowds, traffic lights, monsters with moods)', 'GunBound Replica (test bot)'] },
+    { name: 'Testing',       level: 60, group: 'cs',     projects: ['SpotifyConverted for Zune (pytest)', 'The MP3 Wizard (unit tests)', 'iOS apps (XCTest)'] },
   ];
-  const connections = [[0,14],[0,16],[1,14],[1,15],[2,14],[3,11],[5,12],[8,12],[8,13],[9,10],[11,13],[14,15],[14,16],[15,16],[6,8],[5,6],[5,7],[7,12],[6,7],[6,12],[7,8],[17,14],[17,16],[18,5],[18,19],[19,5],[18,13],[18,7],[20,5],[20,3],[20,14],[21,5],[21,18],[21,10],[17,8],[5,8],[7,13],[22,5],[22,7],[22,3]];
+  const connections = [[0,14],[0,16],[1,14],[1,15],[2,14],[3,11],[5,12],[8,12],[8,13],[9,10],[11,13],[14,15],[14,16],[15,16],[6,8],[5,6],[5,7],[7,12],[6,7],[6,12],[7,8],[17,14],[17,16],[18,5],[18,19],[19,5],[18,13],[18,7],[20,5],[20,3],[20,14],[21,5],[21,18],[21,10],[17,8],[5,8],[7,13],[22,5],[22,7],[22,3],[23,12],[23,6],[24,10],[24,0],[24,9],[25,17],[25,4]];
   const groupColors = { lang:'#C84B2F', web:'#2D7A8A', data:'#7A4A8A', engine:'#4A8A2D', mobile:'#8A6A2D', cs:'#8A2D4A' };
 
   const section = document.createElement('section');
@@ -595,7 +598,7 @@ function initTerminal() {
   const COMMANDS = {
     help:     () => `<span class="t-dim">Available commands:</span>\n<span class="t-acc">about</span>      — who is Carlos?\n<span class="t-acc">skills</span>     — tech stack\n<span class="t-acc">projects</span>   — list all projects\n<span class="t-acc">contact</span>    — get in touch\n<span class="t-acc">clear</span>      — clear terminal\n<span class="t-acc">github</span>     — open GitHub\n<span class="t-acc">linkedin</span>   — open LinkedIn\n<span class="t-acc">blog</span>       — open blog\n<span class="t-acc">resume</span>     — open resume\n<span class="t-acc">courses</span>    — LaGuardia coursework\n<span class="t-dim">press / or Esc to toggle</span>`,
     about:    () => `<span class="t-acc">Carlos Zabala</span> — Programmer & Software Developer\nProgramming &amp; Software Development — LaGuardia Community College\nCoursework completed · awaiting graduation (AAS, December 2026) · capstone: MAC 272 (PHP · Node.js · MySQL · GCP)\n\nStrengths: OOP · Data Structures · Algorithms\nInterests: Retro hardware · Game dev · Music`,
-    skills:   () => `<span class="t-acc">Languages</span>   C++ · Java · C# · Kotlin · Python · Swift/SwiftUI · HTML/CSS/JS\n<span class="t-acc">Engines</span>     Unity · Unreal Engine 5\n<span class="t-acc">Data</span>        SQL · Firebase · GCP · MySQL\n<span class="t-acc">Concepts</span>    OOP · Data Structures · Algorithms · Threading`,
+    skills:   () => `<span class="t-acc">Languages</span>   C++ · Java · C# · Kotlin · Python · Swift/SwiftUI · HTML/CSS/JS\n<span class="t-acc">Engines</span>     Unity · Unreal Engine 5.8\n<span class="t-acc">Data</span>        SQL · Firebase · GCP · MySQL\n<span class="t-acc">Concepts</span>    OOP · Data Structures · Algorithms · Threading`,
     projects: () => `<span class="t-acc">01</span> Aero Weather (web)             JavaScript · REST APIs\n<span class="t-acc">02</span> Aero Weather for iPhone        SwiftUI · MapKit\n<span class="t-acc">03</span> JAVA-86 Interview Terminal     JavaScript · CheerpJ\n<span class="t-acc">04</span> Netflix Database &amp; GCP         MySQL · Cloud SQL · Node.js\n<span class="t-acc">05</span> Voice of the Desert            React · Vite · Framer Motion\n<span class="t-acc">06</span> Retro Hub — Android            Kotlin · Compose · Firebase\n<span class="t-acc">07</span> The MP3 Wizard                 Python · PyQt6 · yt-dlp\n<span class="t-acc">08</span> SpotifyConverted for Zune      Python · Sunnify fork\n<span class="t-acc">09</span> Win98 Blog &amp; Portfolio         React · Vite · Firestore\n<span class="t-acc">10</span> Personal Portfolio             HTML · CSS · JS\n<span class="t-acc">11</span> iOS Win98 Retro App            SwiftUI · AVFoundation\n<span class="t-acc">12</span> SwiftUI Shop                   SwiftUI · ObservableObject\n<span class="t-acc">13</span> Employee Management System     C++ · Threads · File I/O\n<span class="t-acc">14</span> GunBound Replica               Unity 6 · C#\n<span class="t-acc">15</span> Flappy Bird Replica            Unity · C#\n<span class="t-acc">16</span> Library Management System      Java · OOP\n<span class="t-acc">17</span> DMV Project                    Java · Data Structures\n<span class="t-acc">18</span> College GPA Calculator         C++\n<span class="t-acc">19</span> HangMan                        C++ · OOP\n<span class="t-acc">20</span> Pet Adoption Center            PHP · SDLC\n<span class="t-dim">in progress:</span> PetHome Veterinary Clinic (HTML · CSS · JS → PHP · MySQL) · Warm Rain of Summer (UE5) · 2D Pixel Art City (Unity)`,
     contact:  () => `<span class="t-acc">Email</span>     czabala1998@gmail.com\n<span class="t-acc">LinkedIn</span>  linkedin.com/in/carloszabala98\n<span class="t-acc">GitHub</span>    github.com/carlosz98`,
     courses:  () => { document.getElementById('education')?.scrollIntoView({ behavior: 'smooth' }); return `<span class="t-acc">Foundations</span>   MAC 101 Intro to CS · MAC 109 Visual C# · MAC 172 Web Dev I · MAC 125 Advanced C++\n<span class="t-acc">Core</span>          MAC 190 OOP · MAC 250 Databases · MAC 221 iOS · MAC 232 UNIX · MAC 280 Game Programming\n<span class="t-acc">Capstone</span>      MAC 110 Systems Analysis · MAC 220 Android · MAC 272 Web Dev II <span class="t-dim">(in progress)</span>`; },
@@ -651,7 +654,7 @@ function initTerminal() {
 function initFilterBar() {
   const workSection = document.querySelector('.recent-work');
   if (!workSection) return;
-  const filters = ['All','Java','C++','C#','Kotlin','Python','Unity','Web','Android','SwiftUI','SQL'];
+  const filters = ['All','Java','C++','C#','Kotlin','Python','Unity','Unreal','Web','Android','SwiftUI','SQL'];
   const tagMap  = { 'Java':['java'],'C++':['c++'],'C#':['c#','unity'],'Kotlin':['kotlin'],'Python':['python'],'Unity':['unity'],'Web':['html','css','js','javascript','react','php'],'Android':['android','kotlin'],'SwiftUI':['swift'],'SQL':['sql','mysql','gcp'] };
   // keywords for each star in the skills constellation
   const skillMap = {
@@ -664,6 +667,7 @@ function initFilterBar() {
     'Algorithms':['algorithm','weighted averages','procedural','random word','physics','pathfinding','song-matching'],
     'Python':['python'],
     'React':['react'], 'TypeScript':['typescript'], 'Git/GitHub':['git','github','github actions','github pages','version control'], 'Three.js':['three.js','threejs','webgl'],
+    'Docker':['docker'], 'Game AI':['ai behavior','test bot'], 'Testing':['unit tests','pytest','xctest'],
     'REST APIs':['rest api','apis','open-meteo','igdb','gnews'],
   };
   const bar = document.createElement('div');
